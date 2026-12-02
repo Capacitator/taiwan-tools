@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taiwan 183-Day Tax Residency Calculator (with trip log)</title>
+<meta name="description" content="Count your days in Taiwan for the 183-day tax residency rule. Add each entry and exit, see the total for the year and the date you reach day 183.">
+<link rel="canonical" href="https://capacitator.github.io/taiwan-tools/tax-residency-183-days/">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../">Taiwan Tools</a>
+  <nav>
+    <a href="../electricity-bill/">Electricity bill</a>
+    <a href="../landlord-electricity-rate/">Landlord rate check</a>
+    <a href="../split-electricity-bill/">Split a bill</a>
+    <a class="on" href="../tax-residency-183-days/">Tax 183 days</a>
+    <a href="../aprc-183-days/">APRC days</a>
+    <a href="../about/">About</a>
+  </nav>
+</div></header>
+<main>
+<p class="crumb"><a href="../">Home</a> / Tax residency day counter</p>
+<h1>Taiwan 183-Day Tax Residency Calculator</h1>
+<p class="lead">A foreigner who stays in Taiwan for 183 days or more in a calendar year is taxed as a resident for that year. Add your entries and exits to count the days.</p>
+<p class="checked">Last checked against sources: <span data-checked></span>. <a href="#sources">Sources</a></p>
+
+<div class="panel">
+  <div class="ph">Your stays in Taiwan</div>
+  <div class="pb">
+    <div class="row">
+      <div class="f" style="max-width:220px"><label for="year">Tax year</label><select id="year"></select></div>
+    </div>
+    <div class="tw"><table class="trip" id="trips"></table></div>
+    <p><button type="button" id="add">+ Add a stay</button> <span class="muted" style="font-size:13px">Leave "Left Taiwan" empty if you are still here.</span></p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ph">Result</div>
+  <div class="pb" id="out"></div>
+</div>
+
+<div class="warn">The tax office counts from the entry and exit stamps in your passport. If you used more than one passport, add the stays from all of them. For a decision on your own case, ask the National Taxation Bureau.</div>
+
+<h2>How the days are counted</h2>
+<ul>
+  <li><strong>Calendar year.</strong> Only days from 1 January to 31 December of the same year count together. A stay that runs over New Year is split between the two years.</li>
+  <li><strong>All stays are added up.</strong> If you enter and leave several times, the days of every stay in the year are summed.</li>
+  <li><strong>Arrival day is not counted, departure day is.</strong> The tax office counts from the dates stamped in your passport, "excluding the date of arrival and including the date of departure". Arrive on the 1st and leave on the 10th: 9 days.</li>
+  <li><strong>If you were already here on 1 January,</strong> 1 January counts.</li>
+</ul>
+
+<h2>What the result means</h2>
+<div class="tw"><table>
+  <tr><th>Days in the year</th><th>Status</th><th>In short</th></tr>
+  <tr><td>183 or more</td><td>Resident</td><td>Progressive rates with exemptions and deductions; you file a return the following May.</td></tr>
+  <tr><td>91 to 182</td><td>Non-resident</td><td>Flat rate on Taiwan-source income (18% on salary, or 6% if monthly pay is no more than 1.5 times the basic wage); you declare and pay it yourself where it was not withheld. Pay from a foreign employer for work done in Taiwan is also taxable.</td></tr>
+  <tr><td>90 or fewer</td><td>Non-resident</td><td>Flat rate withheld on Taiwan-paid income; pay from a foreign employer for work in Taiwan is generally exempt.</td></tr>
+</table></div>
+<p class="muted">The table is a summary. Rates and exemptions change; check the tax office's pages for the current year.</p>
+
+<h2 id="sources">Sources</h2>
+<ul class="src">
+  <li>Ministry of Finance eTax portal, Instructions for Alien Individual Income Tax (English): <a href="https://www.etax.nat.gov.tw/etwmain/en/announcement/alien-individual-income-tax/instructions" rel="noopener">etax.nat.gov.tw</a></li>
+</ul>
+
+<footer>Taiwan Tools is an independent, free project and is not connected to any government office. This page is general information, not tax advice. <a href="../about/">About and corrections</a></footer>
+</main>
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  var $ = U.$, NEED = TW.TAX_RESIDENT_DAYS, now = U.today(), thisYear = U.parts(now).y;
+  var st = U.load('tax', null) || { year: thisYear, trips: [{ a: '', d: '' }] };
+  var ys = ''; for (var y = thisYear + 1; y >= thisYear - 6; y--) ys += '<option value="' + y + '">' + y + '</option>';
+  $('year').innerHTML = ys; $('year').value = st.year;
+
+  function draw() {
+    var h = '<tr><th>Arrived in Taiwan</th><th>Left Taiwan</th><th class="n">Days in year</th><th></th></tr>';
+    st.trips.forEach(function (t, i) {
+      h += '<tr><td><input type="date" data-i="' + i + '" data-k="a" value="' + U.esc(t.a) + '" aria-label="Arrived"></td>' +
+        '<td><input type="date" data-i="' + i + '" data-k="d" value="' + U.esc(t.d) + '" aria-label="Left"></td>' +
+        '<td class="n" id="c' + i + '"></td><td><button type="button" class="x" data-del="' + i + '" aria-label="Remove stay">×</button></td></tr>';
+    });
+    $('trips').innerHTML = h;
+  }
+  // Days counted for one stay within [lo, hi]: arrival day excluded, departure day included.
+  function count(a, d, lo, hi) {
+    var s = Math.max(a + 1, lo), e = Math.min(d, hi);
+    return e >= s ? e - s + 1 : 0;
+  }
+  function calc() {
+    st.year = +$('year').value; U.save('tax', st);
+    var y = st.year, lo = U.ymd(y, 1, 1), hi = U.ymd(y, 12, 31);
+    var sofar = 0, proj = 0, open = false, bad = '', days = [];
+    st.trips.forEach(function (t, i) {
+      var a = U.dnum(t.a), d = U.dnum(t.d), cell = $('c' + i), c = 0, p = 0;
+      if (a === null) { cell.textContent = ''; return; }
+      if (d !== null && d < a) { cell.textContent = 'check dates'; bad = 'A stay ends before it starts.'; return; }
+      if (d === null) {
+        open = true;
+        c = count(a, Math.min(now, hi), lo, hi); p = count(a, hi, lo, hi);
+        for (var k = Math.max(a + 1, lo); k <= hi; k++) days.push(k);
+      } else {
+        c = p = count(a, d, lo, hi);
+        for (var k2 = Math.max(a + 1, lo); k2 <= Math.min(d, hi); k2++) days.push(k2);
+      }
+      sofar += c; proj += p; cell.textContent = c;
+    });
+    days.sort(function (x, z) { return x - z; });
+    var uniq = days.filter(function (v, i) { return i === 0 || v !== days[i - 1]; });
+    var o = '';
+    if (bad) o += '<p class="no">' + bad + '</p>';
+    if (uniq.length !== days.length) o += '<p class="no">Two stays overlap. Overlapping days are counted once in the date below, but check your entries.</p>';
+    var past = hi < now, label = past || !open ? 'Days in Taiwan in ' + y : 'Days in Taiwan in ' + y + ' so far (to ' + U.nice(Math.min(now, hi)) + ')';
+    o += '<p>' + label + '</p><p class="big">' + sofar + ' <span class="muted" style="font-size:16px;font-weight:400">of ' + NEED + ' needed</span></p>';
+    if (sofar >= NEED) o += '<p class="ok">Resident for ' + y + ': ' + NEED + ' days reached.</p>';
+    else if (open && !past) {
+      if (proj >= NEED && uniq.length >= NEED) o += '<p>If you stay without leaving, you reach day ' + NEED + ' on <strong>' + U.nice(uniq[NEED - 1]) + '</strong> and end the year with ' + proj + ' days.</p>';
+      else o += '<p class="no">Even if you stay to 31 December you would have ' + proj + ' days, which is fewer than ' + NEED + '. You would be a non-resident for ' + y + '.</p>';
+      o += '<p>You need ' + (NEED - sofar) + ' more days. Each day abroad before then moves the date back by a day.</p>';
+    } else {
+      o += '<p class="no">Non-resident for ' + y + ' on these dates: ' + (sofar <= 90 ? '90 days or fewer.' : '91 to 182 days.') + '</p>';
+      var left = hi - Math.max(now, lo - 1);
+      if (!past && left > 0) o += '<p class="muted">' + left + ' days are left in ' + y + '.' + (sofar + left >= NEED ? ' Reaching ' + NEED + ' is still possible.' : ' Reaching ' + NEED + ' is no longer possible this year.') + '</p>';
+    }
+    $('out').innerHTML = o;
+  }
+  $('trips').addEventListener('input', function (e) {
+    var t = e.target; if (t.dataset.i === undefined) return;
+    st.trips[+t.dataset.i][t.dataset.k] = t.value; calc();
+  });
+  $('trips').addEventListener('click', function (e) {
+    var d = e.target.dataset.del; if (d === undefined) return;
+    st.trips.splice(+d, 1); if (!st.trips.length) st.trips.push({ a: '', d: '' }); draw(); calc();
+  });
+  $('add').addEventListener('click', function () { st.trips.push({ a: '', d: '' }); draw(); calc(); });
+  $('year').addEventListener('input', calc);
+  draw(); calc();
+})();
+</script>
+</body>
+</html>

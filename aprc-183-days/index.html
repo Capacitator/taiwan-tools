@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taiwan APRC 183-Day Calculator: Five-Year Residence Check</title>
+<meta name="description" content="Check the APRC residence requirement: five years in Taiwan with 183 days or more each year. Log your trips abroad and see the days for every year.">
+<link rel="canonical" href="https://capacitator.github.io/taiwan-tools/aprc-183-days/">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../">Taiwan Tools</a>
+  <nav>
+    <a href="../electricity-bill/">Electricity bill</a>
+    <a href="../landlord-electricity-rate/">Landlord rate check</a>
+    <a href="../split-electricity-bill/">Split a bill</a>
+    <a href="../tax-residency-183-days/">Tax 183 days</a>
+    <a class="on" href="../aprc-183-days/">APRC days</a>
+    <a href="../about/">About</a>
+  </nav>
+</div></header>
+<main>
+<p class="crumb"><a href="../">Home</a> / APRC day counter</p>
+<h1>Taiwan APRC 183-Day Calculator</h1>
+<p class="lead">The ordinary route to permanent residence (APRC) needs five continuous years of legal residence, with 183 days or more in Taiwan in each of those years. Log your trips abroad to see the count for every year.</p>
+<p class="checked">Last checked against sources: <span data-checked></span>. <a href="#sources">Sources</a></p>
+
+<div class="note"><strong>Key points</strong>
+<ul>
+  <li>This page counts days. It does not check the other conditions (income or assets, clean record, type of residence).</li>
+  <li id="kp-year">The law does not say how each "year" is measured on this route. This page counts back from the day you apply, which is how the government counts on the Gold Card route, and shows calendar years beside it. If the two disagree for you, ask the National Immigration Agency (hotline 1990).</li>
+  <li>Time spent in Taiwan as a student, or as a migrant worker under Article 46(1)(8) to (10) of the Employment Service Act, does not count towards the five years. You must apply within two years of completing them.</li>
+</ul></div>
+
+<div class="panel">
+  <div class="ph">Your dates</div>
+  <div class="pb">
+    <div class="row">
+      <div class="f"><label for="start">Qualifying residence began</label><input id="start" type="date"><small>The start of the ARC that counts (work, family and similar)</small></div>
+      <div class="f"><label for="apply">Planned application date</label><input id="apply" type="date"></div>
+    </div>
+    <div class="lab">Trips outside Taiwan</div>
+    <div class="tw"><table class="trip" id="trips"></table></div>
+    <p><button type="button" id="add">+ Add a trip</button></p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ph">Result</div>
+  <div class="pb" id="out"></div>
+</div>
+
+<h2>How this page counts</h2>
+<ul>
+  <li><strong>Each year is checked on its own.</strong> One short year breaks the run, even if the average over five years is above 183. (Foreign professionals under the Foreign Professionals Act are judged on an average of 183 days a year instead, over five years, or three for special professionals. This page does not cover those routes.)</li>
+  <li><strong>Days abroad.</strong> The day you leave counts as a day in Taiwan and the day you return does not, matching how the tax office counts stays. Leave on the 1st and return on the 10th: 9 days away.</li>
+  <li><strong>Leap years</strong> have 366 days; the page handles that.</li>
+</ul>
+<div class="warn">The agency works from its own entry and exit records. If your count is within a few days of 183 in any year, get your official record (入出國日期證明書) from the National Immigration Agency and ask them to confirm before you apply.</div>
+
+<h2 id="sources">Sources</h2>
+<ul class="src">
+  <li>Immigration Act, Article 25 (official English text): <a href="https://law.moj.gov.tw/ENG/LawClass/LawAll.aspx?pcode=D0080132" rel="noopener">law.moj.gov.tw</a></li>
+  <li>National Immigration Agency, Guidelines for Foreign Nationals Applying for Permanent Residency: <a href="https://www.immigration.gov.tw/5475/5478/141465/141808/411648/" rel="noopener">immigration.gov.tw</a></li>
+  <li>National Development Council, questions and answers on counting residence for foreign special professionals (Chinese): <a href="https://foreigntalentact.ndc.gov.tw/Content_List.aspx?n=BFBC5E30504A150B" rel="noopener">foreigntalentact.ndc.gov.tw</a></li>
+</ul>
+
+<footer>Taiwan Tools is an independent, free project and is not connected to any government office. This page is general information, not immigration advice. <a href="../about/">About and corrections</a></footer>
+</main>
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  var $ = U.$, NEED = TW.APRC_DAYS_PER_YEAR, YEARS = TW.APRC_YEARS, now = U.today();
+  var st = U.load('aprc', null) || { start: '', apply: U.dstr(now), trips: [{ l: '', r: '' }] };
+  $('start').value = st.start; $('apply').value = st.apply;
+
+  function draw() {
+    var h = '<tr><th>Left Taiwan</th><th>Returned</th><th class="n">Days away</th><th></th></tr>';
+    st.trips.forEach(function (t, i) {
+      h += '<tr><td><input type="date" data-i="' + i + '" data-k="l" value="' + U.esc(t.l) + '" aria-label="Left Taiwan"></td>' +
+        '<td><input type="date" data-i="' + i + '" data-k="r" value="' + U.esc(t.r) + '" aria-label="Returned"></td>' +
+        '<td class="n" id="c' + i + '"></td><td><button type="button" class="x" data-del="' + i + '" aria-label="Remove trip">×</button></td></tr>';
+    });
+    $('trips').innerHTML = h;
+  }
+  // Days away inside [lo, hi]: the day after leaving up to and including the day of return.
+  function away(lo, hi) {
+    var seen = {}, c = 0;
+    st.trips.forEach(function (t) {
+      var l = U.dnum(t.l), r = U.dnum(t.r);
+      if (l === null) return;
+      if (r === null) r = hi; // still abroad
+      for (var k = Math.max(l + 1, lo); k <= Math.min(r, hi); k++) if (!seen[k]) { seen[k] = 1; c++; }
+    });
+    return c;
+  }
+  function rowsFor(wins, start) {
+    var all = true, h = '';
+    wins.forEach(function (w) {
+      var lo = w[0], hi = w[1], len = hi - lo + 1, note = '';
+      var before = start !== null && start > lo ? Math.min(start, hi + 1) - lo : 0;
+      var a = away(Math.max(lo, start === null ? lo : start), hi), inTw = len - before - a;
+      var ok = inTw >= NEED;
+      if (before > 0) note = ' <span class="muted">(' + before + ' days before residence began)</span>';
+      if (!ok) all = false;
+      h += '<tr><td>' + U.nice(lo) + ' to ' + U.nice(hi) + note + '</td><td class="n">' + a + '</td><td class="n">' + inTw + '</td><td class="' + (ok ? 'ok' : 'no') + '">' + (ok ? 'Yes' : 'No, ' + (NEED - inTw) + ' short') + '</td></tr>';
+    });
+    return { html: h, all: all };
+  }
+  function calc() {
+    st.start = $('start').value; st.apply = $('apply').value; U.save('aprc', st);
+    st.trips.forEach(function (t, i) {
+      var l = U.dnum(t.l), r = U.dnum(t.r), cell = $('c' + i);
+      cell.textContent = l === null ? '' : r === null ? 'still away' : r < l ? 'check dates' : (r - l);
+    });
+    var ap = U.dnum(st.apply), start = U.dnum(st.start), o = '';
+    if (ap === null) { $('out').innerHTML = '<p class="muted">Enter the planned application date.</p>'; return; }
+    var wins = [];
+    for (var k = YEARS; k >= 1; k--) wins.push([U.addYears(ap, -k), U.addYears(ap, -k + 1) - 1]);
+    var head = '<tr><th>Year</th><th class="n">Days away</th><th class="n">Days in Taiwan</th><th>' + NEED + ' or more?</th></tr>';
+    var A = rowsFor(wins, start);
+    if (start === null) o += '<p class="muted">Enter the date your qualifying residence began to check the five-year length. The table assumes you were resident for the whole period.</p>';
+    else if (start > wins[0][0]) o += '<p class="no">Five years of residence are complete on ' + U.nice(U.addYears(start, YEARS)) + '. Applying on ' + U.nice(ap) + ' is too early.</p>';
+    if (A.all && (start === null || start <= wins[0][0])) o += '<p class="big ok">Day count met in all five years</p>';
+    else o += '<p class="big no">Day count not met</p>';
+    o += '<h3>Counted back from the application date</h3><div class="tw"><table>' + head + A.html + '</table></div>';
+
+    var cy = [], y = U.parts(ap).y;
+    for (var j = YEARS; j >= 1; j--) cy.push([U.ymd(y - j, 1, 1), U.ymd(y - j, 12, 31)]);
+    var B = rowsFor(cy, start);
+    o += '<h3>By calendar year, for comparison</h3><div class="tw"><table>' + head + B.html + '</table></div>';
+    if (A.all !== B.all) o += '<p class="warn">The two ways of counting give different answers for your dates. Ask the National Immigration Agency which years they will use before you apply.</p>';
+    $('out').innerHTML = o;
+  }
+  $('trips').addEventListener('input', function (e) {
+    var t = e.target; if (t.dataset.i === undefined) return;
+    st.trips[+t.dataset.i][t.dataset.k] = t.value; calc();
+  });
+  $('trips').addEventListener('click', function (e) {
+    var d = e.target.dataset.del; if (d === undefined) return;
+    st.trips.splice(+d, 1); if (!st.trips.length) st.trips.push({ l: '', r: '' }); draw(); calc();
+  });
+  $('add').addEventListener('click', function () { st.trips.push({ l: '', r: '' }); draw(); calc(); });
+  $('start').addEventListener('input', calc); $('apply').addEventListener('input', calc);
+  draw(); calc();
+})();
+</script>
+</body>
+</html>

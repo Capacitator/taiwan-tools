@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taiwan Electricity Bill Calculator in English (Taipower home rates)</title>
+<meta name="description" content="Work out a Taipower home electricity bill in English: tiered summer and non-summer rates, one- or two-month bills, and your average price per kWh.">
+<link rel="canonical" href="https://capacitator.github.io/taiwan-tools/electricity-bill/">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../">Taiwan Tools</a>
+  <nav>
+    <a class="on" href="../electricity-bill/">Electricity bill</a>
+    <a href="../landlord-electricity-rate/">Landlord rate check</a>
+    <a href="../split-electricity-bill/">Split a bill</a>
+    <a href="../tax-residency-183-days/">Tax 183 days</a>
+    <a href="../aprc-183-days/">APRC days</a>
+    <a href="../about/">About</a>
+  </nav>
+</div></header>
+<main>
+<p class="crumb"><a href="../">Home</a> / Electricity bill calculator</p>
+<h1>Taiwan Electricity Bill Calculator</h1>
+<p class="lead">Estimate a Taipower home electricity bill from the kWh used. It uses the ordinary tiered home rate (住宅用 非時間電價), which is what most flats and houses are on.</p>
+<p class="checked">Rates in force since <span data-elec-effective></span>. Last checked against sources: <span data-checked></span>. <a href="#sources">Sources</a></p>
+
+<div class="panel">
+  <div class="ph">Change any value and the result updates</div>
+  <div class="pb">
+    <div class="row">
+      <div class="f"><label for="kwh">Electricity used (kWh, 度)</label><input id="kwh" type="number" min="0" step="1" value="600" inputmode="decimal"><small>"計費度數" on the bill</small></div>
+      <div class="f"><label for="months">The bill covers</label><select id="months"><option value="2">Two months (usual)</option><option value="1">One month</option></select></div>
+    </div>
+    <div class="row">
+      <div class="f"><label for="from">Meter period from</label><input id="from" type="date"></div>
+      <div class="f"><label for="to">to</label><input id="to" type="date"><small>Used only to split summer and non-summer days</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ph">Result</div>
+  <div class="pb">
+    <div id="out"></div>
+  </div>
+</div>
+
+<div class="note">This is the energy charge only. A real bill can differ by a few dollars because of rounding, a shared-area electricity share (公共設施電費) added to your bill, or discounts for saving energy. If you rent a room and pay your landlord, use the <a href="../landlord-electricity-rate/">landlord rate check</a>.</div>
+
+<h2>How Taipower works out a home bill</h2>
+<p>The price per kWh rises in steps. The first kWh each month are cheap and each further block costs more. Only the kWh that fall inside a block are charged at that block's price.</p>
+<div class="tw"><table id="tariff"></table></div>
+<ul>
+  <li><strong>Two-month bills.</strong> Most homes are read every two months, so each block is twice as wide: the cheapest block covers the first 240 kWh of a two-month bill.</li>
+  <li><strong>Summer.</strong> Summer prices apply from 1 June to 30 September. If your meter period covers both seasons, Taipower prices the whole bill once at summer prices and once at non-summer prices, then weights the two by the number of days in each season.</li>
+  <li><strong>kWh and 度.</strong> One 度 on a Taiwanese bill is one kWh.</li>
+</ul>
+
+<h2>Worked example</h2>
+<p id="example"></p>
+
+<h2 id="sources">Sources</h2>
+<ul class="src">
+  <li>Taiwan Power Company, official rate table (詳細電價表, PDF, Chinese): <a href="https://www.taipower.com.tw/media/xtofy2yw/%E8%A9%B3%E7%B4%B0%E9%9B%BB%E5%83%B9%E8%A1%A8.pdf" rel="noopener">taipower.com.tw</a></li>
+  <li>Taipower, how a bill that covers summer and non-summer days is worked out (Chinese): <a href="https://www.taipower.com.tw/2289/2558/2705/22997/normalPost" rel="noopener">taipower.com.tw</a></li>
+  <li>Taipower's own English bill estimate (needs your meter dates): <a href="https://service.taipower.com.tw/ebpps2/electricityFeeTrial?siteLanguage=en" rel="noopener">service.taipower.com.tw</a></li>
+</ul>
+
+<footer>Taiwan Tools is an independent, free project and is not connected to Taipower or any government office. Figures are estimates for information only. <a href="../about/">About and corrections</a></footer>
+</main>
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  var $ = U.$, E = TW.ELEC;
+  var saved = U.load('bill', null);
+  var t = U.today();
+  $('to').value = saved && saved.to || U.dstr(t);
+  $('from').value = saved && saved.from || U.dstr(t - 60);
+  if (saved) { $('kwh').value = saved.kwh; $('months').value = saved.months; }
+
+  // Tariff table
+  var h = '<tr><th>kWh in one month</th><th>kWh in a two-month bill</th><th class="n">Non-summer</th><th class="n">Summer (Jun-Sep)</th></tr>', prev = 0;
+  E.tiers.forEach(function (r) {
+    var one = r.upTo === Infinity ? (prev + 1) + ' and over' : (prev + 1) + ' to ' + r.upTo;
+    var two = r.upTo === Infinity ? (prev * 2 + 1) + ' and over' : (prev * 2 + 1) + ' to ' + r.upTo * 2;
+    h += '<tr><td>' + one + '</td><td>' + two + '</td><td class="n">' + U.nt(r.nonSummer, 2) + '</td><td class="n">' + U.nt(r.summer, 2) + '</td></tr>';
+    prev = r.upTo;
+  });
+  $('tariff').innerHTML = h;
+
+  var ex = U.bill(600, 2, 0, 60);
+  $('example').innerHTML = 'A two-month non-summer bill for 600 kWh: the first 240 kWh cost 240 × ' + E.tiers[0].nonSummer.toFixed(2) +
+    ' = ' + U.nt(240 * E.tiers[0].nonSummer, 0) + ', and the next 360 kWh cost 360 × ' + E.tiers[1].nonSummer.toFixed(2) + ' = ' +
+    U.nt(360 * E.tiers[1].nonSummer, 0) + '. Total about <strong>' + U.nt(ex.total, 0) + '</strong>, an average of ' + U.nt(ex.avg, 2) + ' per kWh.';
+
+  function rowsHtml(c) {
+    return c.rows.map(function (r) {
+      return '<tr><td>' + U.num(r.from + 1) + ' to ' + U.num(r.from + r.kwh) + '</td><td class="n">' + U.num(r.kwh, 0) +
+        '</td><td class="n">' + r.rate.toFixed(2) + '</td><td class="n">' + U.nt(r.cost, 0) + '</td></tr>';
+    }).join('');
+  }
+  function calc() {
+    var kwh = parseFloat($('kwh').value), months = +$('months').value;
+    var a = U.dnum($('from').value), b = U.dnum($('to').value);
+    U.save('bill', { kwh: $('kwh').value, months: $('months').value, from: $('from').value, to: $('to').value });
+    if (!(kwh >= 0)) { $('out').innerHTML = '<p class="muted">Enter the kWh used.</p>'; return; }
+    var total = 0, sd = 0;
+    if (a !== null && b !== null && b >= a) { total = b - a + 1; sd = U.countSummer(a, b); }
+    else { total = 1; sd = U.isSummer(U.today()) ? 1 : 0; }
+    var r = U.bill(kwh, months, sd, total);
+    var o = '<p>Estimated bill</p><p class="big">' + U.nt(r.total, 0) + '</p>' +
+      '<p>Average price: <strong>' + U.nt(r.avg, 2) + ' per kWh</strong>' + (months === 2 ? ' · about ' + U.nt(r.total / 2, 0) + ' a month' : '') + '</p>';
+    var head = '<tr><th>kWh block</th><th class="n">kWh</th><th class="n">NT$/kWh</th><th class="n">Cost</th></tr>';
+    if (r.share > 0 && r.share < 1) {
+      o += '<p class="muted">The period has ' + sd + ' summer days out of ' + total + ', so ' + Math.round(r.share * 100) + '% of the bill uses summer prices.</p>';
+      o += '<div class="tw"><table><tr><th>Price table</th><th class="n">Whole bill at these prices</th><th class="n">Share of days</th><th class="n">Counts for</th></tr>' +
+        '<tr><td>Summer</td><td class="n">' + U.nt(r.summer.total, 0) + '</td><td class="n">' + sd + ' / ' + total + '</td><td class="n">' + U.nt(r.summer.total * r.share, 0) + '</td></tr>' +
+        '<tr><td>Non-summer</td><td class="n">' + U.nt(r.nonSummer.total, 0) + '</td><td class="n">' + (total - sd) + ' / ' + total + '</td><td class="n">' + U.nt(r.nonSummer.total * (1 - r.share), 0) + '</td></tr>' +
+        '<tr class="total"><td>Total</td><td></td><td></td><td class="n">' + U.nt(r.total, 0) + '</td></tr></table></div>';
+    } else {
+      var c = r.share === 1 ? r.summer : r.nonSummer;
+      o += '<p class="muted">' + (r.share === 1 ? 'Summer' : 'Non-summer') + ' prices apply to the whole period.</p>';
+      o += '<div class="tw"><table>' + head + rowsHtml(c) + '<tr class="total"><td>Total</td><td class="n">' + U.num(kwh, 0) + '</td><td></td><td class="n">' + U.nt(c.total, 0) + '</td></tr></table></div>';
+    }
+    $('out').innerHTML = o;
+  }
+  ['kwh', 'months', 'from', 'to'].forEach(function (id) { $(id).addEventListener('input', calc); });
+  calc();
+})();
+</script>
+</body>
+</html>
