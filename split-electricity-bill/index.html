@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (Analytics, property "capacitator.github.io" in sufalncut@gmail.com) -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSPFVVN2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split an Electricity Bill Between Roommates (Taiwan)</title>
+<meta name="description" content="Split a Taipower electricity bill fairly between flatmates: by room meter readings, by days at home, or equally. Free, works in the browser.">
+<link rel="canonical" href="https://capacitator.github.io/taiwan-tools/split-electricity-bill/">
+<!-- SEO + AI: share cards and structured data. Added 2026-12-09 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taiwan Tools">
+<meta property="og:title" content="Split an Electricity Bill Between Roommates (Taiwan)">
+<meta property="og:description" content="Split a Taipower electricity bill fairly between flatmates: by room meter readings, by days at home, or equally. Free, works in the browser.">
+<meta property="og:url" content="https://capacitator.github.io/taiwan-tools/split-electricity-bill/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Split an Electricity Bill Between Roommates (Taiwan)">
+<meta name="twitter:description" content="Split a Taipower electricity bill fairly between flatmates: by room meter readings, by days at home, or equally. Free, works in the browser.">
+<meta name="author" content="Sufal">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/taiwan-tools/llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Split an Electricity Bill Between Roommates (Taiwan)", "url": "https://capacitator.github.io/taiwan-tools/split-electricity-bill/", "description": "Split a Taipower electricity bill fairly between flatmates: by room meter readings, by days at home, or equally. Free, works in the browser.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any (web browser)", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "inLanguage": "en", "author": {"@type": "Person", "name": "Sufal", "url": "https://capacitator.github.io/", "@id": "https://capacitator.github.io/#sufal"}, "isPartOf": {"@type": "WebSite", "name": "Taiwan Tools", "url": "https://capacitator.github.io/taiwan-tools/"}}</script>
+<!-- /SEO -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../"><span class="seal" aria-hidden="true">工具</span><span>Taiwan Tools</span></a>
+  <nav>
+    <a href="../electricity-bill/">Electricity bill</a>
+    <a href="../landlord-electricity-rate/">Landlord rate check</a>
+    <a class="on" href="../split-electricity-bill/">Split a bill</a>
+    <a href="../tax-residency-183-days/">Tax 183 days</a>
+    <a href="../aprc-183-days/">APRC days</a>
+    <a href="../about/">About</a>
+  </nav>
+</div></header>
+<main>
+<div class="cols">
+<div class="head">
+<p class="kicker"><b>No. 03</b> <span lang="zh-Hant">電費分攤</span> <a href="../">Taiwan Tools</a> / Split a bill</p>
+<h1>Split an Electricity Bill Between Roommates</h1>
+<p class="lead">Enter the bill and who used what. The whole bill is shared out, so nobody pays more per kWh than Taipower charged.</p>
+<p class="checked">Works for any bill. Nothing you type leaves your browser.</p>
+
+</div>
+<aside class="calc" aria-label="Calculator">
+<div class="panel">
+  <div class="ph">The bill</div>
+  <div class="pb">
+    <div class="row">
+      <div class="f"><label for="total">Bill total (NT$)</label><input id="total" type="number" min="0" step="1" value="3200" inputmode="decimal"></div>
+      <div class="f"><label for="mode">Split by</label><select id="mode"><option value="meter">Room meters (kWh each)</option><option value="days">Days at home</option><option value="equal">Equal shares</option></select></div>
+      <div class="f" id="f-kwh"><label for="kwh">kWh on the bill (度)</label><input id="kwh" type="number" min="0" step="1" value="1000" inputmode="decimal"><small>Use left over after the room meters is shared equally</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ph">People</div>
+  <div class="pb">
+    <div class="tw"><table class="trip" id="people"></table></div>
+    <p><button type="button" id="add">+ Add a person</button></p>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ph">Result</div>
+  <div class="pb" id="out"></div>
+</div>
+</aside>
+<article class="body">
+<h2>Which way to split?</h2>
+<ul>
+  <li><strong>Room meters.</strong> Best when each room has its own small meter, usually for the air conditioner. Each person pays for their own kWh at the bill's average price. Electricity that no room meter counted (fridge, lights, water heater) is shared equally.</li>
+  <li><strong>Days at home.</strong> Fair when someone was away for weeks or moved in part-way through. Each person's share follows the number of days they were there.</li>
+  <li><strong>Equal shares.</strong> Simplest, and fine when everyone lives much the same way.</li>
+</ul>
+<p>The average price per kWh used here is the bill total divided by the kWh on the bill. That is also the most a landlord may charge per kWh under leases signed since 15 July 2024. See the <a href="../landlord-electricity-rate/">landlord rate check</a>.</p>
+
+</article>
+</div>
+<footer>Taiwan Tools is an independent, free project. <a href="../about/">About and corrections</a></footer>
+</main>
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script>
+(function () {
+  var $ = U.$;
+  var st = U.load('split', null) || { total: '3200', kwh: '1000', mode: 'meter', people: [{ n: 'Room A', v: '420' }, { n: 'Room B', v: '310' }, { n: 'Room C', v: '150' }] };
+  $('total').value = st.total; $('kwh').value = st.kwh; $('mode').value = st.mode;
+
+  function draw() {
+    var mode = $('mode').value, lab = mode === 'meter' ? 'kWh on room meter' : mode === 'days' ? 'Days at home' : '';
+    var h = '<tr><th>Name</th>' + (lab ? '<th>' + lab + '</th>' : '') + '<th></th></tr>';
+    st.people.forEach(function (p, i) {
+      h += '<tr><td><input type="text" data-i="' + i + '" data-k="n" value="' + U.esc(p.n) + '" aria-label="Name"></td>' +
+        (lab ? '<td><input type="number" min="0" step="1" inputmode="decimal" data-i="' + i + '" data-k="v" value="' + U.esc(p.v) + '" aria-label="' + lab + '"></td>' : '') +
+        '<td><button type="button" class="x" data-del="' + i + '" aria-label="Remove ' + U.esc(p.n) + '">×</button></td></tr>';
+    });
+    $('people').innerHTML = h;
+    $('f-kwh').hidden = mode !== 'meter';
+  }
+  function calc() {
+    st.total = $('total').value; st.kwh = $('kwh').value; st.mode = $('mode').value; U.save('split', st);
+    var total = parseFloat(st.total), kwh = parseFloat(st.kwh), n = st.people.length, o = '';
+    if (!(total >= 0) || n === 0) { $('out').innerHTML = '<p class="muted">Enter the bill total and at least one person.</p>'; return; }
+    var rows = [], vals = st.people.map(function (p) { return Math.max(0, parseFloat(p.v) || 0); });
+    if (st.mode === 'meter') {
+      if (!(kwh > 0)) { $('out').innerHTML = '<p class="muted">Enter the kWh on the bill.</p>'; return; }
+      var avg = total / kwh, sum = vals.reduce(function (a, b) { return a + b; }, 0), shared = kwh - sum;
+      o += '<p>Average price on this bill: <strong>' + U.nt(avg, 2) + ' per kWh</strong>. Shared use not on any room meter: <strong>' + U.num(Math.max(0, shared), 0) + ' kWh</strong>.</p>';
+      if (shared < 0) o += '<p class="no">The room meters add up to more than the bill (' + U.num(sum) + ' against ' + U.num(kwh) + ' kWh). Check the readings cover the same dates as the bill. The bill is shared in proportion to the meters.</p>';
+      st.people.forEach(function (p, i) {
+        var own = shared < 0 ? total * vals[i] / sum : vals[i] * avg, sh = shared < 0 ? 0 : shared * avg / n;
+        rows.push([p.n, U.num(vals[i]) + ' kWh', U.nt(own, 0), U.nt(sh, 0), own + sh]);
+      });
+      o += table(['Name', 'Own use', 'Own cost', 'Shared cost', 'Pays'], rows, total);
+    } else if (st.mode === 'days') {
+      var d = vals.reduce(function (a, b) { return a + b; }, 0);
+      if (!(d > 0)) { $('out').innerHTML = '<p class="muted">Enter the days each person was at home.</p>'; return; }
+      st.people.forEach(function (p, i) { rows.push([p.n, U.num(vals[i]) + ' days', Math.round(vals[i] / d * 100) + '%', total * vals[i] / d]); });
+      o += table(['Name', 'Days', 'Share', 'Pays'], rows, total);
+    } else {
+      st.people.forEach(function (p) { rows.push([p.n, total / n]); });
+      o += table(['Name', 'Pays'], rows, total);
+    }
+    $('out').innerHTML = o;
+  }
+  function table(head, rows, total) {
+    var h = '<div class="tw"><table><tr>' + head.map(function (x, i) { return '<th' + (i ? ' class="n"' : '') + '>' + x + '</th>'; }).join('') + '</tr>';
+    rows.forEach(function (r) {
+      h += '<tr>' + r.map(function (c, i) { return '<td' + (i ? ' class="n"' : '') + '>' + (i === r.length - 1 ? '<strong>' + U.nt(c, 0) + '</strong>' : U.esc(c)) + '</td>'; }).join('') + '</tr>';
+    });
+    return h + '<tr class="total"><td>Total</td>' + new Array(head.length - 1).join('<td></td>') + '<td class="n">' + U.nt(total, 0) + '</td></tr></table></div>';
+  }
+  $('people').addEventListener('input', function (e) {
+    var t = e.target; if (t.dataset.i === undefined) return;
+    st.people[+t.dataset.i][t.dataset.k] = t.value; calc();
+  });
+  $('people').addEventListener('click', function (e) {
+    var d = e.target.dataset.del; if (d === undefined) return;
+    st.people.splice(+d, 1); draw(); calc();
+  });
+  $('add').addEventListener('click', function () { st.people.push({ n: 'Person ' + (st.people.length + 1), v: '' }); draw(); calc(); });
+  $('mode').addEventListener('input', function () { draw(); calc(); });
+  $('total').addEventListener('input', calc); $('kwh').addEventListener('input', calc);
+  draw(); calc();
+})();
+</script>
+</body>
+</html>

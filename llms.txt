@@ -1,0 +1,12 @@
+# Taiwan Tools
+
+> Free calculators in English for people renting, studying and living in Taiwan: electricity bills, landlord electricity rates, bill splitting, tax and APRC day counters. Made by Sufal (https://capacitator.github.io/), an Indian student living in Taichung. Every rate and rule on the pages links to its official source with a last-checked date. Calculations run in the browser; nothing is sent anywhere.
+
+## Pages
+
+- [About Taiwan Tools](https://capacitator.github.io/taiwan-tools/about/): Who makes Taiwan Tools, where the figures come from, how often they are checked, and how to report a mistake.
+- [Taiwan APRC 183-Day Calculator: Five-Year Residence Check](https://capacitator.github.io/taiwan-tools/aprc-183-days/): Check the APRC residence requirement: five years in Taiwan with 183 days or more each year. Log your trips abroad and see the days for every year.
+- [Taiwan Electricity Bill Calculator in English (Taipower home rates)](https://capacitator.github.io/taiwan-tools/electricity-bill/): Work out a Taipower home electricity bill in English: tiered summer and non-summer rates, one- or two-month bills, and your average price per kWh.
+- [Is My Landlord's Electricity Rate Allowed? Taiwan Rent Check](https://capacitator.github.io/taiwan-tools/landlord-electricity-rate/): Renting in Taiwan and paying the landlord NT$5 or NT$6 per kWh? Check the charge against the limit in Taiwan's standard lease terms, in plain English.
+- [Split an Electricity Bill Between Roommates (Taiwan)](https://capacitator.github.io/taiwan-tools/split-electricity-bill/): Split a Taipower electricity bill fairly between flatmates: by room meter readings, by days at home, or equally. Free, works in the browser.
+- [Taiwan 183-Day Tax Residency Calculator (with trip log)](https://capacitator.github.io/taiwan-tools/tax-residency-183-days/): Count your days in Taiwan for the 183-day tax residency rule. Add each entry and exit, see the total for the year and the date you reach day 183.

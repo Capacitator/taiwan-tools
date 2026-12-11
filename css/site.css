@@ -1,0 +1,243 @@
+/* Taiwan Tools. The design borrows from Taiwan paperwork, not from other websites:
+   - the title block sits on 稿紙 (green manuscript-grid paper)
+   - inputs are a ruled paper form with lettered sections and yellow fill-in boxes
+   - the answer prints as a shop receipt (統一發票 style): mono type, dotted rules, torn edge
+   - verdicts are ink stamps, like the red seal on an official letter
+   Type: Archivo (wide for labels, heavy for titles) and IBM Plex Mono for every figure. */
+:root {
+  --paper: #efe9dc; --sheet: #fffdf6; --ink: #1a1d36; --ink2: #5a5d74; --hair: rgba(26, 29, 54, .22);
+  --grid: rgba(34, 128, 84, .2); --green: #0b6a47; --seal: #c8321c; --hl: #ffe14d; --fill: #fff5c7;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --zh: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { background: var(--paper); }
+body { margin: 0; color: var(--ink); font: 16px/1.6 Archivo, "Helvetica Neue", Arial, var(--zh); font-stretch: 100%; }
+[lang=zh-Hant] { font-family: var(--zh); }
+a { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+a:hover { background: var(--hl); }
+[hidden] { display: none !important; }
+
+/* Masthead */
+.bar { border-bottom: 2px solid var(--ink); }
+.bar-in { max-width: 1180px; margin: 0 auto; padding: 0 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 0 32px; }
+.brand { display: flex; align-items: center; gap: 12px; margin-right: auto; padding: 14px 0; text-decoration: none; font-weight: 800; font-stretch: 125%; font-size: 15px; letter-spacing: .09em; text-transform: uppercase; }
+.brand:hover { background: none; }
+.seal { display: grid; place-items: center; width: 36px; height: 36px; background: var(--seal); color: #fff3e4; font: 700 14px/1.05 "Songti TC", "Noto Serif TC", "PMingLiU", serif; writing-mode: vertical-rl; letter-spacing: 1px; border-radius: 4px; transform: rotate(-5deg); box-shadow: inset 0 0 0 2px var(--seal), inset 0 0 0 3px rgba(255, 243, 228, .75); }
+.brand:hover .seal { transform: rotate(4deg); }
+.bar nav { display: flex; flex-wrap: wrap; counter-reset: tool; font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .04em; }
+.bar nav a { padding: 20px 11px; text-decoration: none; counter-increment: tool; }
+.bar nav a::before { content: "0" counter(tool) " "; color: var(--seal); }
+.bar nav a:last-child::before { content: none; }
+.bar nav a.on { background: var(--ink); color: var(--paper); }
+.bar nav a.on::before { color: var(--hl); }
+
+main { max-width: 1180px; margin: 0 auto; padding: 0 28px 72px; }
+
+/* Title block on manuscript-grid paper */
+.head { margin: 28px 0 32px; padding: 30px 30px 26px; border: 1.5px solid var(--green);
+  background: linear-gradient(var(--grid) 1.5px, transparent 1.5px) 0 -1px / 30px 30px, linear-gradient(90deg, var(--grid) 1.5px, transparent 1.5px) -1px 0 / 30px 30px, var(--sheet); }
+.kicker { margin: 0 0 14px; font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .06em; color: var(--ink2); }
+.kicker b { color: #fff3e4; background: var(--seal); padding: 3px 8px; margin-right: 8px; font-weight: 600; }
+.kicker [lang] { color: var(--green); font-size: 14px; letter-spacing: .12em; margin-right: 10px; font-weight: 600; }
+.kicker a { color: inherit; }
+h1 { margin: 0 0 14px; font-weight: 800; font-stretch: 112%; font-size: clamp(30px, 4.6vw, 56px); line-height: 1.02; letter-spacing: -.022em; max-width: 17em; text-wrap: balance; }
+.lead { margin: 0 0 10px; font-size: 18px; line-height: 1.5; max-width: 40em; }
+.checked { margin: 0; font: 12px/1.5 var(--mono); color: var(--ink2); }
+.head .note, .head ul { max-width: 46em; }
+
+/* Calculator page: form on the left, receipt on the right */
+.cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; column-gap: 52px; align-items: start; }
+.cols > .head { grid-column: 1 / -1; padding-top: 24px; padding-bottom: 20px; }
+.cols h1 { font-size: clamp(28px, 3.6vw, 44px); }
+.cols .lead { font-size: 17px; }
+.calc { display: contents; counter-reset: sect; }
+.calc > .panel { grid-column: 1; }
+.calc > .panel:last-child { grid-column: 2; grid-row: 2 / span 40; position: sticky; top: 18px; }
+.cols > .body { grid-column: 1; }
+
+/* The form */
+.panel { background: var(--sheet); border: 1.5px solid var(--ink); margin: 0 0 -1.5px; counter-increment: sect; }
+.panel > .ph { background: var(--ink); color: var(--paper); font: 500 12px/1.3 var(--mono); text-transform: uppercase; letter-spacing: .07em; padding: 8px 16px; }
+.panel > .ph::before { content: counter(sect, upper-alpha) ". "; color: var(--hl); }
+.panel > .pb { padding: 18px 16px 20px; }
+.row { display: flex; flex-wrap: wrap; gap: 16px 20px; margin-bottom: 16px; }
+.row:last-child { margin-bottom: 0; }
+.f { display: flex; flex-direction: column; min-width: 150px; flex: 1 1 150px; }
+.f label, .lab { font-size: 12px; font-weight: 650; font-stretch: 108%; text-transform: uppercase; letter-spacing: .045em; margin-bottom: 6px; line-height: 1.3; }
+.f small { color: var(--ink2); font-size: 12.5px; line-height: 1.4; margin-top: 5px; }
+input[type=number], input[type=date], input[type=text], select {
+  font: 500 16px/1.2 var(--mono); color: var(--ink); background: var(--fill); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; padding: 10px 10px 8px; width: 100%; min-height: 44px; -webkit-appearance: none; appearance: none;
+}
+select { padding-right: 30px; background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%); background-position: right 15px top 19px, right 9px top 19px; background-size: 6px 6px; background-repeat: no-repeat; text-overflow: ellipsis; }
+input:focus, select:focus { outline: 2.5px solid var(--seal); outline-offset: 1px; background-color: #fff; }
+input[type=radio], input[type=checkbox] { accent-color: var(--ink); width: 17px; height: 17px; }
+button { font: 600 12px/1 var(--mono); text-transform: uppercase; letter-spacing: .05em; cursor: pointer; border: 1.5px solid var(--ink); background: var(--sheet); color: var(--ink); padding: 11px 14px; border-radius: 0; box-shadow: 3px 3px 0 var(--ink); }
+button:hover { background: var(--hl); }
+button:active { transform: translate(3px, 3px); box-shadow: none; }
+button.go { background: var(--ink); color: var(--paper); box-shadow: 3px 3px 0 var(--seal); }
+button.go:hover { background: var(--seal); }
+button.x { padding: 7px 9px; box-shadow: none; }
+
+/* The receipt */
+.calc > .panel:last-child { border: 0; background: #fff; margin: 0 0 24px; font: 13px/1.55 var(--mono); filter: drop-shadow(0 12px 18px rgba(26, 29, 54, .16)); transform: rotate(.5deg); counter-increment: none; }
+.calc > .panel:last-child::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 9px; background: linear-gradient(135deg, #fff 50%, transparent 50%) 0 0 / 14px 9px, linear-gradient(225deg, #fff 50%, transparent 50%) 0 0 / 14px 9px; }
+.calc > .panel:last-child > .ph { background: none; color: var(--ink); text-align: center; padding: 20px 20px 12px; margin: 0 20px; border-bottom: 1.5px dashed var(--ink); font-size: 11px; letter-spacing: .3em; }
+.calc > .panel:last-child > .ph::before { content: "台灣工具  TAIWAN TOOLS"; display: block; color: var(--ink); font: 800 15px/1.5 Archivo, var(--zh); font-stretch: 125%; letter-spacing: .08em; }
+.calc > .panel:last-child > .pb { padding: 14px 20px 22px; }
+.calc > .panel:last-child > .pb::after { content: "FIGURES FOR INFORMATION ONLY \B7  謝謝"; display: block; margin-top: 18px; padding-top: 40px; text-align: center; font-size: 10px; letter-spacing: .12em; color: var(--ink2); border-top: 1.5px dashed var(--ink);
+  background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px, var(--ink) 5px 6px, transparent 6px 8px, var(--ink) 8px 11px, transparent 11px 13px, var(--ink) 13px 14px, transparent 14px 18px) 50% 12px / 144px 22px no-repeat; }
+.calc > .panel:last-child p { margin: 8px 0; }
+.calc > .panel:last-child ul { margin: 8px 0; padding-left: 18px; }
+.big { font: 800 30px/1.1 Archivo, sans-serif; font-stretch: 106%; letter-spacing: -.01em; margin: 6px 0 10px !important; }
+.ok, .no { display: inline-block; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; line-height: 1.35; padding: 8px 12px 7px; border: 3px double currentColor; border-radius: 3px; transform: rotate(-1.6deg); mix-blend-mode: multiply; margin: 10px 0 !important; }
+.ok { color: var(--green); }
+.no { color: var(--seal); }
+.big.ok, .big.no { font-size: 22px; text-transform: uppercase; }
+.muted { color: var(--ink2); }
+
+/* Tables: dotted rules, figures in mono */
+table { border-collapse: collapse; width: 100%; font: 13px/1.45 var(--mono); }
+th, td { text-align: left; padding: 7px 8px 7px 0; border-bottom: 1px dotted var(--ink); vertical-align: top; }
+th { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; font-weight: 600; border-bottom: 1.5px solid var(--ink); }
+td.n, th.n { text-align: right; padding-right: 0; padding-left: 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+tr.total td { font-weight: 600; border-top: 1.5px solid var(--ink); border-bottom: 3px double var(--ink); }
+.tw { overflow-x: auto; margin: 10px 0; }
+.trip td { padding: 5px 6px 5px 0; border-bottom: 0; }
+.trip input { min-width: 132px; font-size: 14px; padding: 8px 6px 6px; }
+
+/* The fine print */
+.body { max-width: 680px; padding-top: 12px; }
+h2 { font-weight: 800; font-stretch: 110%; font-size: 23px; line-height: 1.15; letter-spacing: -.01em; margin: 44px 0 12px; }
+.body h2::before { content: "\A7"; color: var(--seal); margin-right: 9px; font-weight: 500; }
+h3 { font-size: 16px; font-weight: 700; margin: 22px 0 4px; }
+.body ul, .head ul { list-style: none; padding-left: 0; }
+.body ul > li, .head ul > li { padding-left: 26px; position: relative; margin-bottom: 8px; }
+.body ul > li::before, .head ul > li::before { content: "\2014"; position: absolute; left: 0; color: var(--seal); }
+.body ol { padding-left: 22px; }
+.body ol > li { margin-bottom: 8px; padding-left: 4px; }
+.body ol > li::marker { font: 600 13px var(--mono); color: var(--seal); }
+.body .tw { background: var(--sheet); border: 1.5px solid var(--ink); padding: 4px 14px 2px; }
+.note { margin: 18px 0; padding: 2px 0 2px 18px; border-left: 4px solid var(--seal); font-size: 15px; }
+.note > strong:first-child { display: block; font: 600 11px/1.6 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--seal); }
+.note ul { margin: 6px 0 0; }
+.warn { margin: 18px 0; padding: 12px 16px; background: rgba(255, 225, 77, .5); font-size: 15px; border-left: 4px solid var(--ink); }
+.src { font-size: 13.5px; counter-reset: src; }
+.src > li { counter-increment: src; padding-left: 34px !important; }
+.src > li::before { content: "[" counter(src) "]" !important; font: 500 12px/1.9 var(--mono); }
+footer { margin-top: 56px; padding-top: 14px; border-top: 2px solid var(--ink); font: 11.5px/1.6 var(--mono); color: var(--ink2); max-width: 780px; }
+
+/* Home: the index, set like a menu board */
+.shelf { font: 500 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .1em; margin: 40px 0 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink); }
+.shelf [lang] { color: var(--green); font-size: 15px; letter-spacing: .15em; margin-right: 12px; font-weight: 600; }
+.index { list-style: none; margin: 0; padding: 0; }
+.index li { position: relative; display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 0 20px; align-items: baseline; padding: 20px 0 18px; border-bottom: 1px dotted var(--ink); }
+.index b { font-weight: 900; font-stretch: 125%; font-size: 46px; line-height: .9; color: var(--seal); letter-spacing: -.03em; }
+.index a { font-weight: 750; font-stretch: 106%; font-size: clamp(20px, 2.4vw, 28px); line-height: 1.15; text-decoration: none; letter-spacing: -.01em; background: linear-gradient(var(--hl), var(--hl)) 0 88% / 0 42% no-repeat; transition: background-size .18s; }
+.index a::after { content: ""; position: absolute; inset: 0; }
+.index li:hover a { background-size: 100% 42%; }
+.index p { margin: 6px 0 0; color: var(--ink2); font-size: 15px; max-width: 46em; }
+.index i { font: normal 600 15px/1 var(--zh); letter-spacing: .18em; color: var(--green); writing-mode: vertical-rl; align-self: center; }
+
+@media (max-width: 940px) {
+  .cols { display: block; }
+  .calc { display: block; }
+  .calc > .panel:last-child { position: relative; top: 0; margin: 26px 0 34px; transform: none; }
+}
+@media (max-width: 600px) {
+  main, .bar-in { padding-left: 14px; padding-right: 14px; }
+  .bar nav { margin: 0 -8px 6px; }
+  .bar nav a { padding: 8px; font-size: 11px; }
+  .brand { padding: 12px 0 8px; }
+  .head { margin: 14px 0 22px; padding: 20px 16px 18px; }
+  .lead { font-size: 16.5px; }
+  .index li { grid-template-columns: 54px minmax(0, 1fr); }
+  .index b { font-size: 30px; }
+  .index i { display: none; }
+  .trip input { min-width: 118px; }
+  .calc > .panel:last-child table { font-size: 11.5px; }
+  .calc > .panel:last-child th { font-size: 9.5px; letter-spacing: .02em; }
+  .calc > .panel:last-child > .pb { padding-left: 14px; padding-right: 14px; }
+}
+@media print {
+  html { background: #fff; } .bar, button, footer { display: none; }
+  .cols, .calc { display: block; } .calc > .panel:last-child { filter: none; transform: none; position: static; }
+}
+
+/* ---- Shared blocks used on every tool page (added 12 Dec 2026) ----
+   .answer   the short answer, a note with an ink stamp for its heading
+   .faq      questions as ruled rows that open (details / summary / .a)
+   .share    the row that holds <button data-copy-link>
+   .related  links to the sister tools, set like the index on the home page */
+a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2.5px solid var(--seal); outline-offset: 2px; }
+.cols > .answer, .cols > .faq, .cols > .related, .cols > .share { grid-column: 1; }
+.vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.answer { margin: 8px 0 30px; padding: 16px 18px 15px; background: var(--sheet); border: 1.5px solid var(--ink); max-width: 680px; }
+.answer > h2 { display: inline-block; margin: 0 0 12px; padding: 6px 10px 5px; font: 600 12px/1.2 var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--green); border: 3px double currentColor; border-radius: 3px; transform: rotate(-1.6deg); mix-blend-mode: multiply; }
+.answer > h2::before { content: none !important; }
+.answer p { margin: 0 0 8px; font-size: 17px; line-height: 1.5; }
+.answer ul, .answer ol { margin: 0 0 8px; }
+.answer > :last-child { margin-bottom: 0; }
+.answer small, .answer .checked { font: 12px/1.5 var(--mono); color: var(--ink2); }
+.head .answer { margin: 18px 0 4px; }
+.cols > .answer { margin-top: 28px; }
+
+.faq { counter-reset: q; }
+.faq details { border-bottom: 1px dotted var(--ink); }
+.faq details:first-of-type { border-top: 1.5px solid var(--ink); }
+.faq summary { position: relative; display: block; list-style: none; cursor: pointer; min-height: 46px; padding: 12px 40px 11px 44px; font-weight: 700; line-height: 1.4; counter-increment: q; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::before { content: "Q" counter(q); position: absolute; left: 0; top: 13px; font: 600 12px/1.7 var(--mono); color: var(--seal); }
+.faq summary::after { content: "+"; position: absolute; right: 8px; top: 9px; font: 500 20px/1.3 var(--mono); }
+.faq details[open] > summary::after { content: "\2212"; }
+.faq summary:hover { background: var(--hl); }
+.faq .a { padding: 0 0 14px 44px; }
+.faq .a > :first-child { margin-top: 0; }
+.faq .a > :last-child { margin-bottom: 0; }
+.faq .a p { margin: 0 0 8px; }
+
+.share { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 16px 0 6px; }
+.calc > .panel:last-child .share { margin: 16px 0 4px; }
+.share button, [data-copy-link] { min-height: 44px; }
+[data-copy-link][data-copied] { background: var(--ink); color: var(--paper); }
+
+.related { margin: 44px 0 0; }
+.related > h2 { margin: 0; padding-bottom: 10px; border-bottom: 2px solid var(--ink); font: 500 12px/1.4 var(--mono); font-stretch: 100%; text-transform: uppercase; letter-spacing: .1em; }
+.related > h2::before { content: "相關工具" !important; margin-right: 12px; color: var(--green); font: 600 15px/1 var(--zh); letter-spacing: .15em; }
+.related ul { list-style: none; margin: 0; padding: 0; }
+.related ul > li { position: relative; margin: 0; padding: 12px 0 11px 30px; min-height: 46px; border-bottom: 1px dotted var(--ink); color: var(--ink2); font-size: 14.5px; line-height: 1.45; }
+.related ul > li::before { content: "\2192" !important; position: absolute; left: 0; top: 12px; color: var(--seal); font: 500 14px/1.5 var(--mono); }
+.related a { color: var(--ink); font-weight: 700; font-size: 16px; text-decoration: none; background: linear-gradient(var(--hl), var(--hl)) 0 88% / 0 42% no-repeat; transition: background-size .18s; }
+.related a::after { content: ""; position: absolute; inset: 0; }
+.related li:hover a { background-size: 100% 42%; }
+
+/* Small things the long text needs: table notes, row headings, code, and long addresses that must wrap on a phone */
+caption { caption-side: bottom; text-align: left; padding: 8px 0 6px; font: 12px/1.5 var(--mono); color: var(--ink2); }
+th[scope=row] { font: 600 13px/1.45 var(--mono); text-transform: none; letter-spacing: 0; border-bottom: 1px dotted var(--ink); }
+code { font: 500 .92em/1.4 var(--mono); }
+.nw { white-space: nowrap; }
+.body, .answer { overflow-wrap: break-word; }
+.answer ul { list-style: none; padding-left: 0; }
+.answer ul > li { position: relative; padding-left: 26px; margin-bottom: 8px; }
+.answer ul > li::before { content: "\2014"; position: absolute; left: 0; color: var(--seal); }
+
+/* Phones: every control at least 44px tall, and the tool list in the masthead becomes one row that slides sideways */
+button { min-height: 44px; }
+button.x { min-width: 44px; }
+@media (max-width: 600px) {
+  .bar nav { flex: 1 1 100%; min-width: 0; flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -14px; padding: 0 6px; }
+  .bar nav::-webkit-scrollbar { display: none; }
+  .bar nav a { flex: 0 0 auto; white-space: nowrap; padding: 17px 8px 16px; }
+  .answer { padding: 14px 14px 13px; }
+  .answer p { font-size: 16.5px; }
+  .faq summary { padding-left: 38px; padding-right: 34px; }
+  .faq .a { padding-left: 0; }
+  /* Tables in the text: the same small type as the receipt, and headings may wrap, so a table fits the screen */
+  th.n { white-space: normal; }
+  .body .tw { padding-left: 10px; padding-right: 10px; }
+  .body table { font-size: 12px; }
+  .body th:not([scope=row]) { font-size: 9.5px; letter-spacing: .02em; }
+}
+@media print { .faq summary::after { content: none; } .share { display: none; } }

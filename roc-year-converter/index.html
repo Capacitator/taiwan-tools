@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en">
+<head>
+<!-- Google tag (Analytics, property "capacitator.github.io") -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PSPFVVN2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROC Year Converter: Taiwan Minguo (民國) Year to AD and Back</title>
+<meta name="description" content="Taiwan (ROC, Minguo) year = Western year − 1911, so 2026 is year 115. Convert years and whole dates like 115/12/12, 1151212 or 民國115年12月12日 both ways.">
+<link rel="canonical" href="https://capacitator.github.io/taiwan-tools/roc-year-converter/">
+<!-- SEO + AI: share cards and structured data. Added 2026-12-12 -->
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Taiwan Tools">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="ROC Year Converter: Taiwan Minguo (民國) Year to AD and Back">
+<meta property="og:description" content="Taiwan (ROC, Minguo) year = Western year − 1911, so 2026 is year 115. Convert years and whole dates like 115/12/12, 1151212 or 民國115年12月12日 both ways.">
+<meta property="og:url" content="https://capacitator.github.io/taiwan-tools/roc-year-converter/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="ROC Year Converter: Taiwan Minguo (民國) Year to AD and Back">
+<meta name="twitter:description" content="Taiwan (ROC, Minguo) year = Western year − 1911, so 2026 is year 115. Convert years and whole dates like 115/12/12, 1151212 or 民國115年12月12日 both ways.">
+<meta name="author" content="Sufal Chhabra">
+<link rel="alternate" type="text/plain" title="LLM summary" href="/taiwan-tools/llms.txt">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#webpage", "url": "https://capacitator.github.io/taiwan-tools/roc-year-converter/", "name": "ROC Year Converter: Taiwan Minguo (民國) Year to AD and Back", "description": "Taiwan (ROC, Minguo) year = Western year − 1911, so 2026 is year 115. Convert years and whole dates like 115/12/12, 1151212 or 民國115年12月12日 both ways.", "inLanguage": "en", "datePublished": "2026-12-12", "dateModified": "2026-12-12", "lastReviewed": "2026-12-12", "isPartOf": {"@type": "WebSite", "@id": "https://capacitator.github.io/taiwan-tools/#website", "name": "Taiwan Tools", "url": "https://capacitator.github.io/taiwan-tools/", "inLanguage": "en"}, "breadcrumb": {"@id": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#breadcrumb"}, "mainEntity": {"@id": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#app"}, "about": {"@type": "Thing", "name": "Republic of China (Minguo) calendar", "alternateName": ["民國紀年", "Minguo calendar", "ROC calendar", "Taiwan year"]}, "author": {"@type": "Person", "@id": "https://capacitator.github.io/#sufal", "name": "Sufal Chhabra", "url": "https://capacitator.github.io/"}, "reviewedBy": {"@id": "https://capacitator.github.io/#sufal"}, "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["#answer"]}, "citation": ["https://english.president.gov.tw/page/49", "https://www.ris.gov.tw/documents/html/8/1/219.html", "https://esvc.fnp.gov.tw/link/cf177a9ef4be4e448a1ac2ccd539e1a5", "https://schema.gov.tw/en/lists/169", "https://invoice.etax.nat.gov.tw/", "https://www.dot.gov.tw/singlehtml/ch26?cntId=ccaf96de0f98427ba329e462da152251", "https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0020018", "https://stats.moe.gov.tw/files/ebook/Education_Statistics/104/104edu_app1.pdf", "https://www.ey.gov.tw/Page/DFB720D019CCCB0A/478917df-7599-418f-8715-fd2716b623b4", "https://www.nhi.gov.tw/ch/dl-51021-412cab24d8b545859360c1732ae9d18c-1.pdf", "https://www.immigration.gov.tw/5385/7445/29919/393585/cp_news", "https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0040003&flno=13", "https://www.mohw.gov.tw/cp-3160-25456-1.html", "https://www.dgpa.gov.tw/information?uid=30&pid=12685", "https://www.yatsen.gov.tw/en/cp.aspx?n=6695"]}, {"@type": "WebApplication", "@id": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#app", "name": "Taiwan ROC Year Converter", "url": "https://capacitator.github.io/taiwan-tools/roc-year-converter/", "description": "Taiwan (ROC, Minguo) year = Western year − 1911, so 2026 is year 115. Convert years and whole dates like 115/12/12, 1151212 or 民國115年12月12日 both ways.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TWD"}, "inLanguage": "en", "featureList": ["Converts a Taiwan (ROC, Minguo) year to a Western year and back as you type", "Reads whole dates as written on Taiwan paperwork: 115/12/12, 115.12.12, 1151212 and 民國115年12月12日", "Reads Chinese numerals, year-and-month dates, two-month receipt periods and school years (學年度)", "Writes a Western date in every ROC form, with the weekday", "Shows today's date in Taiwan in ROC form", "Names years before 1912 as 民國前", "Table of ROC years for 1926 to 2036 that works without JavaScript", "Link that opens any result, with named URL parameters"], "dateModified": "2026-12-12", "author": {"@type": "Person", "@id": "https://capacitator.github.io/#sufal", "name": "Sufal Chhabra", "url": "https://capacitator.github.io/"}, "isPartOf": {"@id": "https://capacitator.github.io/taiwan-tools/#website"}}, {"@type": "BreadcrumbList", "@id": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Taiwan Tools", "item": "https://capacitator.github.io/taiwan-tools/"}, {"@type": "ListItem", "position": 2, "name": "ROC year converter", "item": "https://capacitator.github.io/taiwan-tools/roc-year-converter/"}]}, {"@type": "HowTo", "@id": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#howto", "name": "How to convert a Taiwan (ROC) date to a Western date", "description": "Add 1911 to the year. The month and the day stay the same.", "inLanguage": "en", "step": [{"@type": "HowToStep", "position": 1, "name": "Find the year", "text": "It is the two or three digits at the start: in front of 年, in front of the first slash or dot, or the first three digits of a seven-digit date.", "url": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#how"}, {"@type": "HowToStep", "position": 2, "name": "Add 1911", "text": "115 + 1911 = 2026. To go the other way, take 1911 off the Western year: 2026 − 1911 = 115.", "url": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#how"}, {"@type": "HowToStep", "position": 3, "name": "Keep the month and the day", "text": "They do not change. 115/12/12 is 12 December 2026.", "url": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#how"}]}, {"@type": "FAQPage", "@id": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#faq", "inLanguage": "en", "isPartOf": {"@id": "https://capacitator.github.io/taiwan-tools/roc-year-converter/#webpage"}, "mainEntity": [{"@type": "Question", "name": "What year is it in Taiwan now?", "acceptedAnswer": {"@type": "Answer", "text": "All of 2026 is ROC year 115, written 民國115年. The number goes up on 1 January, so 2027 is year 116 and 2028 is year 117."}}, {"@type": "Question", "name": "What is year 115 in Taiwan?", "acceptedAnswer": {"@type": "Answer", "text": "Year 115 is 2026. To turn any Taiwan (ROC) year into a Western year, add 1911: 115 + 1911 = 2026, and 87 + 1911 = 1998."}}, {"@type": "Question", "name": "What is 2026 in Taiwan (ROC) years?", "acceptedAnswer": {"@type": "Answer", "text": "2026 is year 115. To turn any Western year into a Taiwan year, take away 1911: 2026 − 1911 = 115, and 1998 − 1911 = 87."}}, {"@type": "Question", "name": "Why is the difference 1911?", "acceptedAnswer": {"@type": "Answer", "text": "The Republic of China counts 1 January 1912 as the first day of its year 1. Year 1 is 1912, so the two counts are always 1911 apart."}}, {"@type": "Question", "name": "How do I read a date like 1151212 or 115.12.12?", "acceptedAnswer": {"@type": "Answer", "text": "The year comes first, then the month, then the day. 1151212 is year 115, month 12, day 12, which is 12 December 2026. A seven-digit date always gives the year three digits, so 5 January 2010 (year 99) is 0990105."}}, {"@type": "Question", "name": "What ROC year was I born in?", "acceptedAnswer": {"@type": "Answer", "text": "Take 1911 away from your birth year. Born in 1998: year 87. Born in 2001: year 90. Born in 1985: year 74. On a form that prints 民國__年__月__日, write that number in front of 年."}}, {"@type": "Question", "name": "Is the Taiwan year a lunar year? Does it change at Lunar New Year?", "acceptedAnswer": {"@type": "Answer", "text": "No. Only the year number is different. The months and days are those of the Western calendar, and the year starts on 1 January."}}, {"@type": "Question", "name": "What does 民國前 mean?", "acceptedAnswer": {"@type": "Answer", "text": "It marks years before 1912, counted backwards. 1911 is 民國前1年 and 1900 is 民國前12年. There is no year 0."}}, {"@type": "Question", "name": "Does my ARC use ROC years?", "acceptedAnswer": {"@type": "Answer", "text": "No. The ARC prints Western dates in year, month, day order, for example 2029/12/31. Forms can still ask for ROC dates: the National Health Insurance card application prints 民國__年__月__日 for the date of birth."}}, {"@type": "Question", "name": "Which months are school year 115 (115學年度)?", "acceptedAnswer": {"@type": "Answer", "text": "1 August 2026 to 31 July 2027. A school year takes the number of the year in which it starts. The first semester runs to 31 January and the second starts on 1 February."}}]}]}</script>
+<!-- /SEO -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <a class="brand" href="../"><span class="seal" aria-hidden="true">工具</span><span>Taiwan Tools</span></a>
+  <nav>
+    <a href="../electricity-bill/">Electricity bill</a>
+    <a href="../landlord-electricity-rate/">Landlord rate check</a>
+    <a href="../split-electricity-bill/">Split a bill</a>
+    <a href="../tax-residency-183-days/">Tax 183 days</a>
+    <a href="../aprc-183-days/">APRC days</a>
+    <a href="../air-conditioner-cost/">Air conditioner</a>
+    <a class="on" href="../roc-year-converter/">ROC year</a>
+    <a href="../ping-to-square-meters/">Ping to m²</a>
+    <a href="../about/">About</a>
+  </nav>
+</div></header>
+<main>
+<div class="cols">
+<div class="head">
+<p class="kicker"><b>No. 07</b> <span lang="zh-Hant">民國年換算</span> <a href="../">Taiwan Tools</a> / ROC year converter</p>
+<h1>Taiwan ROC Year Converter</h1>
+<p class="lead">Taiwan counts years from 1912, year 1 of the Republic of China (ROC, <span lang="zh-Hant">民國</span>, Minguo). Add 1911 to a Taiwan year to get the Western year: year 115 is 2026. Type a year or a whole date in any box.</p>
+<p class="checked">Last checked against sources: <span data-checked>12 December 2026</span>. <a href="#sources">Sources</a></p>
+
+</div>
+<aside class="calc" aria-label="Converter">
+<div class="panel">
+  <div class="ph">Year: type in either box</div>
+  <div class="pb">
+    <div class="row">
+      <div class="f"><label for="roc">Taiwan year (ROC, <span lang="zh-Hant">民國</span>)</label><input id="roc" type="number" min="1" max="999" step="1" value="115" inputmode="numeric" autocomplete="off"><small>The number in front of <span lang="zh-Hant">年</span>, or at the start of a date</small></div>
+      <div class="f"><label for="ad">Western year (AD)</label><input id="ad" type="number" min="1000" max="9999" step="1" value="2026" inputmode="numeric" autocomplete="off"><small>Your birth year works here too</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ph">Whole date: type it as written, or pick one</div>
+  <div class="pb">
+    <div class="row">
+      <div class="f"><label for="date">Date as written in Taiwan</label><input id="date" type="text" value="115/12/12" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="date-help"><small id="date-help">115/12/12 · 115.12.12 · 1151212 · <span lang="zh-Hant">民國115年12月12日</span></small></div>
+      <div class="f"><label for="wdate">Western date</label><input id="wdate" type="date" value="2026-12-12" autocomplete="off"><small>Pick a date to see how Taiwan writes it</small></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="ph">Result</div>
+  <div class="pb">
+    <div id="out" aria-live="polite" aria-atomic="true"><p>Example: 115/12/12 is</p><p class="big">12 December 2026</p><p>A Saturday. 115 + 1911 = 2026.</p></div>
+    <div id="detail"><div class="tw"><table><tr><th>Date</th><th class="n">Written</th></tr><tr><td>Western</td><td class="n">2026-12-12</td></tr><tr><td>Weekday</td><td class="n">Saturday</td></tr><tr><td>ROC, slashes</td><td class="n">115/12/12</td></tr><tr><td>ROC, dots</td><td class="n">115.12.12</td></tr><tr><td>ROC, 7 digits</td><td class="n">1151212</td></tr><tr><td>In Chinese</td><td class="n"><span lang="zh-Hant">民國115年12月12日</span></td></tr></table></div></div>
+    <p class="share"><button type="button" data-copy-link>Copy link to this result</button></p>
+    <noscript><p class="muted">This receipt shows an example. The converter needs JavaScript to use your own year or date. The rule and the year table on this page work without it.</p></noscript>
+  </div>
+</div>
+</aside>
+
+<section class="answer" id="answer">
+<h2>Short answer</h2>
+<p><strong>Taiwan (ROC) year = Western year − 1911.</strong> So 2026 is ROC year 115, written <span lang="zh-Hant">民國115年</span>, and 2027 is year 116. To read a Taiwan year, add 1911: 115 + 1911 = 2026.</p>
+<p>Only the year number is different. The months and days are the same as in the Western calendar, and the year changes on 1 January. A date written 115/12/12 or 1151212 is 12 December 2026.</p>
+<p class="checked">The count starts on 1 January 1912, "the first day of the First Year of the Republic" (<a href="https://english.president.gov.tw/page/49" rel="noopener">Office of the President</a>). The Ministry of the Interior's <a href="https://www.ris.gov.tw/documents/html/8/1/219.html" rel="noopener">year table</a> lists <span lang="zh-Hant">民國115</span> beside 2026. Both checked 12 December 2026.</p>
+</section>
+
+<article class="body">
+<div class="note"><strong>What this is</strong> A converter for the year count on Taiwan's paperwork. It does not convert lunar calendar dates (<span lang="zh-Hant">農曆</span>), which are a different thing.</div>
+
+<h2 id="how">How to convert a Taiwan date by hand</h2>
+<ol id="steps">
+  <li><strong>Find the year.</strong> It is the two or three digits at the start: in front of <span lang="zh-Hant">年</span>, in front of the first slash or dot, or the first three digits of a seven-digit date.</li>
+  <li><strong>Add 1911.</strong> 115 + 1911 = 2026. To go the other way, take 1911 off the Western year: 2026 − 1911 = 115.</li>
+  <li><strong>Keep the month and the day.</strong> They do not change. 115/12/12 is 12 December 2026.</li>
+</ol>
+<p>Taiwan writes the year first, then the month, then the day. The same date can look very different from one paper to the next:</p>
+<div class="tw"><table id="formats">
+<tr><th>On the paper</th><th>How to read it</th></tr>
+<tr><td>115/12/12</td><td>Year 115, month 12, day 12: 12 December 2026</td></tr>
+<tr><td>115.12.12</td><td>The same date with dots. Hyphens are used too: 115-12-12</td></tr>
+<tr><td>1151212</td><td>Seven digits with no marks: 115, 12, 12</td></tr>
+<tr><td>0990105</td><td>Seven digits for a year below 100: year 99, so 5 January 2010</td></tr>
+<tr><td lang="zh-Hant">民國115年12月12日</td><td><span lang="zh-Hant">年</span> is year, <span lang="zh-Hant">月</span> is month, <span lang="zh-Hant">日</span> is day. <span lang="zh-Hant">民國</span> or <span lang="zh-Hant">中華民國</span> in front means ROC</td></tr>
+<tr><td lang="zh-Hant">中華民國一百一十五年</td><td>Year 115 in Chinese numerals, as on the government's office calendar</td></tr>
+<tr><td lang="zh-Hant">115年11-12月</td><td>Two months: November and December 2026</td></tr>
+<tr><td>11512</td><td>Five digits are a year and a month: December 2026</td></tr>
+<tr><td lang="zh-Hant">115學年度</td><td>School year 115: 1 August 2026 to 31 July 2027</td></tr>
+<tr><td lang="zh-Hant">民國前1年</td><td>One year before year 1: 1911</td></tr>
+</table></div>
+<p class="muted">The date box at the top reads every form in this table. The seven-digit and five-digit forms come from the government's own data standard (source 3).</p>
+
+<h2 id="example">Worked examples</h2>
+<ul>
+  <li><strong>A receipt lottery deadline.</strong> The Ministry of Finance page for the September and October 2026 draw is headed <span lang="zh-Hant">115年09-10月</span>. It says prizes can be collected from <span lang="zh-Hant">115年12月06日</span> to <span lang="zh-Hant">116年03月05日</span>. 115 + 1911 = 2026 and 116 + 1911 = 2027, so that is 6 December 2026 to 5 March 2027.</li>
+  <li><strong>The start date of a rule.</strong> The lease rule behind our <a href="../landlord-electricity-rate/">landlord electricity rate check</a> took effect on <span lang="zh-Hant">中華民國113年7月15日</span>. 113 + 1911 = 2024, so 15 July 2024.</li>
+  <li><strong>A birth date on a form.</strong> Born on 23 May 1998: 1998 − 1911 = 87. Write <span lang="zh-Hant">民國87年5月23日</span>. Where a form wants seven digits, write 0870523.</li>
+  <li><strong>A tax notice.</strong> The Ministry of Finance announced that returns for <span lang="zh-Hant">114年度</span> were filed from <span lang="zh-Hant">115年5月1日</span> to <span lang="zh-Hant">6月1日</span>. Year 114 is 2025, and the filing ran from 1 May to 1 June 2026.</li>
+  <li><strong>A leap day.</strong> 29 February exists only when the Western year is a leap year. 113/02/29 is 29 February 2024. There is no 115/02/29, because February 2026 has only 28 days.</li>
+</ul>
+
+<h2 id="where">Where you will meet Taiwan years</h2>
+<ul>
+  <li><strong>Receipts.</strong> The receipt lottery (<span lang="zh-Hant">統一發票</span>) runs in two-month periods named in ROC years, such as <span lang="zh-Hant">115年09-10月</span>, and its deadlines are in ROC years too (source 4).</li>
+  <li><strong>Forms.</strong> Some print <span lang="zh-Hant">民國__年__月__日</span> and leave you to fill in the numbers. The application form for a National Health Insurance card asks for the date of birth this way (source 8).</li>
+  <li><strong>University papers.</strong> A school year (<span lang="zh-Hant">學年度</span>) takes the ROC number of the year it starts in, and it starts on 1 August. <span lang="zh-Hant">115學年度</span> runs from 1 August 2026 to 31 July 2027. The first semester ends on 31 January and the second starts on 1 February (source 6).</li>
+  <li><strong>Tax.</strong> Income years are named in ROC years: <span lang="zh-Hant">114年度</span> is 2025 (source 5). To count your days for a tax year, use the <a href="../tax-residency-183-days/">183-day tax residency calculator</a>.</li>
+  <li><strong>Notices and government web pages.</strong> A notice is dated like <span lang="zh-Hant">中華民國113年7月8日</span> (source 7). The foot of a web page may read <span lang="zh-Hant">更新日期</span>:115-12-08, which means "updated 8 December 2026" (source 2). Some pages use dots: 114.10.02 is 2 October 2025 (source 11).</li>
+  <li><strong>Food labels.</strong> An expiry date (<span lang="zh-Hant">有效日期</span>) may use the ROC year or the Western year, so 115.12.12 and 2026.12.12 are the same day. Food that keeps for three months or more may show only the year and month. It is then good until the last day of that month (source 10).</li>
+  <li><strong>Not on the ARC.</strong> The Alien Resident Certificate prints Western dates, year first. The sample card from the National Immigration Agency shows an expiry date of 2029/12/31 (source 9).</li>
+</ul>
+
+<h2 id="table">Taiwan year table, 1926 to 2036</h2>
+<p>Each row is one calendar year, 1 January to 31 December.</p>
+<h3 id="table-next">This year and the next ten, for expiry dates</h3>
+<div class="tw"><table id="years-next">
+<tr><th>Western year</th><th>Taiwan (ROC) year</th><th>In Chinese</th></tr>
+<tr><td>2026</td><td>115</td><td lang="zh-Hant">民國115年</td></tr>
+<tr><td>2027</td><td>116</td><td lang="zh-Hant">民國116年</td></tr>
+<tr><td>2028</td><td>117</td><td lang="zh-Hant">民國117年</td></tr>
+<tr><td>2029</td><td>118</td><td lang="zh-Hant">民國118年</td></tr>
+<tr><td>2030</td><td>119</td><td lang="zh-Hant">民國119年</td></tr>
+<tr><td>2031</td><td>120</td><td lang="zh-Hant">民國120年</td></tr>
+<tr><td>2032</td><td>121</td><td lang="zh-Hant">民國121年</td></tr>
+<tr><td>2033</td><td>122</td><td lang="zh-Hant">民國122年</td></tr>
+<tr><td>2034</td><td>123</td><td lang="zh-Hant">民國123年</td></tr>
+<tr><td>2035</td><td>124</td><td lang="zh-Hant">民國124年</td></tr>
+<tr><td>2036</td><td>125</td><td lang="zh-Hant">民國125年</td></tr>
+</table></div>
+<h3 id="table-past">The last 100 years, for birth years</h3>
+<div class="tw"><table id="years-past">
+<tr><th>Western</th><th>ROC</th><th>Western</th><th>ROC</th></tr>
+<tr><td>2025</td><td>114</td><td>1975</td><td>64</td></tr>
+<tr><td>2024</td><td>113</td><td>1974</td><td>63</td></tr>
+<tr><td>2023</td><td>112</td><td>1973</td><td>62</td></tr>
+<tr><td>2022</td><td>111</td><td>1972</td><td>61</td></tr>
+<tr><td>2021</td><td>110</td><td>1971</td><td>60</td></tr>
+<tr><td>2020</td><td>109</td><td>1970</td><td>59</td></tr>
+<tr><td>2019</td><td>108</td><td>1969</td><td>58</td></tr>
+<tr><td>2018</td><td>107</td><td>1968</td><td>57</td></tr>
+<tr><td>2017</td><td>106</td><td>1967</td><td>56</td></tr>
+<tr><td>2016</td><td>105</td><td>1966</td><td>55</td></tr>
+<tr><td>2015</td><td>104</td><td>1965</td><td>54</td></tr>
+<tr><td>2014</td><td>103</td><td>1964</td><td>53</td></tr>
+<tr><td>2013</td><td>102</td><td>1963</td><td>52</td></tr>
+<tr><td>2012</td><td>101</td><td>1962</td><td>51</td></tr>
+<tr><td>2011</td><td>100</td><td>1961</td><td>50</td></tr>
+<tr><td>2010</td><td>99</td><td>1960</td><td>49</td></tr>
+<tr><td>2009</td><td>98</td><td>1959</td><td>48</td></tr>
+<tr><td>2008</td><td>97</td><td>1958</td><td>47</td></tr>
+<tr><td>2007</td><td>96</td><td>1957</td><td>46</td></tr>
+<tr><td>2006</td><td>95</td><td>1956</td><td>45</td></tr>
+<tr><td>2005</td><td>94</td><td>1955</td><td>44</td></tr>
+<tr><td>2004</td><td>93</td><td>1954</td><td>43</td></tr>
+<tr><td>2003</td><td>92</td><td>1953</td><td>42</td></tr>
+<tr><td>2002</td><td>91</td><td>1952</td><td>41</td></tr>
+<tr><td>2001</td><td>90</td><td>1951</td><td>40</td></tr>
+<tr><td>2000</td><td>89</td><td>1950</td><td>39</td></tr>
+<tr><td>1999</td><td>88</td><td>1949</td><td>38</td></tr>
+<tr><td>1998</td><td>87</td><td>1948</td><td>37</td></tr>
+<tr><td>1997</td><td>86</td><td>1947</td><td>36</td></tr>
+<tr><td>1996</td><td>85</td><td>1946</td><td>35</td></tr>
+<tr><td>1995</td><td>84</td><td>1945</td><td>34</td></tr>
+<tr><td>1994</td><td>83</td><td>1944</td><td>33</td></tr>
+<tr><td>1993</td><td>82</td><td>1943</td><td>32</td></tr>
+<tr><td>1992</td><td>81</td><td>1942</td><td>31</td></tr>
+<tr><td>1991</td><td>80</td><td>1941</td><td>30</td></tr>
+<tr><td>1990</td><td>79</td><td>1940</td><td>29</td></tr>
+<tr><td>1989</td><td>78</td><td>1939</td><td>28</td></tr>
+<tr><td>1988</td><td>77</td><td>1938</td><td>27</td></tr>
+<tr><td>1987</td><td>76</td><td>1937</td><td>26</td></tr>
+<tr><td>1986</td><td>75</td><td>1936</td><td>25</td></tr>
+<tr><td>1985</td><td>74</td><td>1935</td><td>24</td></tr>
+<tr><td>1984</td><td>73</td><td>1934</td><td>23</td></tr>
+<tr><td>1983</td><td>72</td><td>1933</td><td>22</td></tr>
+<tr><td>1982</td><td>71</td><td>1932</td><td>21</td></tr>
+<tr><td>1981</td><td>70</td><td>1931</td><td>20</td></tr>
+<tr><td>1980</td><td>69</td><td>1930</td><td>19</td></tr>
+<tr><td>1979</td><td>68</td><td>1929</td><td>18</td></tr>
+<tr><td>1978</td><td>67</td><td>1928</td><td>17</td></tr>
+<tr><td>1977</td><td>66</td><td>1927</td><td>16</td></tr>
+<tr><td>1976</td><td>65</td><td>1926</td><td>15</td></tr>
+</table></div>
+<p class="muted">Before 1912 the count runs backwards: 1911 is <span lang="zh-Hant">民國前1年</span>, one year before year 1. There is no year 0.</p>
+
+<section class="faq" id="faq">
+<h2>Questions people ask</h2>
+<details><summary>What year is it in Taiwan now?</summary><div class="a"><p>All of 2026 is ROC year 115, written <span lang="zh-Hant">民國115年</span>. The number goes up on 1 January, so 2027 is year 116 and 2028 is year 117.</p></div></details>
+<details><summary>What is year 115 in Taiwan?</summary><div class="a"><p>Year 115 is 2026. To turn any Taiwan (ROC) year into a Western year, add 1911: 115 + 1911 = 2026, and 87 + 1911 = 1998.</p></div></details>
+<details><summary>What is 2026 in Taiwan (ROC) years?</summary><div class="a"><p>2026 is year 115. To turn any Western year into a Taiwan year, take away 1911: 2026 − 1911 = 115, and 1998 − 1911 = 87.</p></div></details>
+<details><summary>Why is the difference 1911?</summary><div class="a"><p>The Republic of China counts 1 January 1912 as the first day of its year 1. Year 1 is 1912, so the two counts are always 1911 apart.</p></div></details>
+<details><summary>How do I read a date like 1151212 or 115.12.12?</summary><div class="a"><p>The year comes first, then the month, then the day. 1151212 is year 115, month 12, day 12, which is 12 December 2026. A seven-digit date always gives the year three digits, so 5 January 2010 (year 99) is 0990105.</p></div></details>
+<details><summary>What ROC year was I born in?</summary><div class="a"><p>Take 1911 away from your birth year. Born in 1998: year 87. Born in 2001: year 90. Born in 1985: year 74. On a form that prints <span lang="zh-Hant">民國__年__月__日</span>, write that number in front of <span lang="zh-Hant">年</span>.</p></div></details>
+<details><summary>Is the Taiwan year a lunar year? Does it change at Lunar New Year?</summary><div class="a"><p>No. Only the year number is different. The months and days are those of the Western calendar, and the year starts on 1 January.</p></div></details>
+<details><summary>What does <span lang="zh-Hant">民國前</span> mean?</summary><div class="a"><p>It marks years before 1912, counted backwards. 1911 is <span lang="zh-Hant">民國前1年</span> and 1900 is <span lang="zh-Hant">民國前12年</span>. There is no year 0.</p></div></details>
+<details><summary>Does my ARC use ROC years?</summary><div class="a"><p>No. The ARC prints Western dates in year, month, day order, for example 2029/12/31. Forms can still ask for ROC dates: the National Health Insurance card application prints <span lang="zh-Hant">民國__年__月__日</span> for the date of birth.</p></div></details>
+<details><summary>Which months are school year 115 (<span lang="zh-Hant">115學年度</span>)?</summary><div class="a"><p>1 August 2026 to 31 July 2027. A school year takes the number of the year in which it starts. The first semester runs to 31 January and the second starts on 1 February.</p></div></details>
+</section>
+
+<h2 id="link">Link straight to a result</h2>
+<p>The address of this page can carry a year or a date, so a result can be bookmarked, shared or cited. The converter fills itself in from the address and keeps the address up to date as you type. The values sit after the # sign, which a browser does not send to any server. The same names after a ? also work.</p>
+<div class="tw"><table id="params">
+<tr><th>Name</th><th>Meaning</th></tr>
+<tr><td>roc</td><td>A Taiwan (ROC) year, such as 115. The page shows the Western year.</td></tr>
+<tr><td>ad</td><td>A Western year, such as 1998. The page shows the ROC year.</td></tr>
+<tr><td>date</td><td>A whole date in any form from the table above. Hyphens keep the link tidy: 115-12-12 for a Taiwan date, 2026-12-12 for a Western one.</td></tr>
+</table></div>
+<p>Example: <a href="https://capacitator.github.io/taiwan-tools/roc-year-converter/#date=115-12-12">https://capacitator.github.io/taiwan-tools/roc-year-converter/#date=115-12-12</a> opens this page with 12 December 2026 worked out. A birth year: <a href="https://capacitator.github.io/taiwan-tools/roc-year-converter/#ad=1998">https://capacitator.github.io/taiwan-tools/roc-year-converter/#ad=1998</a></p>
+
+<h2 id="sources">Sources</h2>
+<p>All opened and checked on 12 December 2026.</p>
+<ul class="src">
+  <li>Office of the President, the founding of the Republic (English): 1 January 1912 is set as the first day of year 1: <a href="https://english.president.gov.tw/page/49" rel="noopener">english.president.gov.tw</a></li>
+  <li>Ministry of the Interior, Department of Household Registration, year table (<span lang="zh-Hant">年歲對照表</span>, Chinese): <span lang="zh-Hant">民國115</span> is 2026, <span lang="zh-Hant">民國1</span> is 1912 and <span lang="zh-Hant">民國前1</span> is 1911: <a href="https://www.ris.gov.tw/documents/html/8/1/219.html" rel="noopener">ris.gov.tw</a>. A page footer dated 115-12-08, National Property Administration (Chinese): <a href="https://esvc.fnp.gov.tw/link/cf177a9ef4be4e448a1ac2ccd539e1a5" rel="noopener">esvc.fnp.gov.tw</a></li>
+  <li>Government data standards platform, time fields (English): ROC year YYY, year and month YYYMM, date YYYMMDD: <a href="https://schema.gov.tw/en/lists/169" rel="noopener">schema.gov.tw</a></li>
+  <li>Ministry of Finance, receipt lottery winning numbers, periods and collection dates (Chinese): <a href="https://invoice.etax.nat.gov.tw/" rel="noopener">invoice.etax.nat.gov.tw</a></li>
+  <li>Ministry of Finance, Taxation Administration, notice of the filing period for income year 114 (Chinese): <a href="https://www.dot.gov.tw/singlehtml/ch26?cntId=ccaf96de0f98427ba329e462da152251" rel="noopener">dot.gov.tw</a></li>
+  <li>Ministry of Education, rules on school years and semesters (<span lang="zh-Hant">各級學校學生學年學期假期辦法</span>, articles 2 and 3, Chinese): <a href="https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=H0020018" rel="noopener">law.moj.gov.tw</a>. How a school year is numbered, Ministry of Education statistics notes (PDF, Chinese): <a href="https://stats.moe.gov.tw/files/ebook/Education_Statistics/104/104edu_app1.pdf" rel="noopener">stats.moe.gov.tw</a></li>
+  <li>Executive Yuan, mandatory lease terms, with the date of each notice (Chinese): <a href="https://www.ey.gov.tw/Page/DFB720D019CCCB0A/478917df-7599-418f-8715-fd2716b623b4" rel="noopener">ey.gov.tw</a></li>
+  <li>National Health Insurance Administration, application form for an NHI card (PDF, Chinese): <a href="https://www.nhi.gov.tw/ch/dl-51021-412cab24d8b545859360c1732ae9d18c-1.pdf" rel="noopener">nhi.gov.tw</a></li>
+  <li>National Immigration Agency, sample Alien Resident Certificate, on the notice of 1 July 2025 (Chinese): <a href="https://www.immigration.gov.tw/5385/7445/29919/393585/cp_news" rel="noopener">immigration.gov.tw</a></li>
+  <li>Food expiry dates: Enforcement Rules of the Act Governing Food Safety and Sanitation, article 13 (Chinese): <a href="https://law.moj.gov.tw/LawClass/LawSingle.aspx?pcode=L0040003&amp;flno=13" rel="noopener">law.moj.gov.tw</a>. Ministry of Health and Welfare note of 1 April 2011 that the year may be written as ROC 100 or 2011 (Chinese): <a href="https://www.mohw.gov.tw/cp-3160-25456-1.html" rel="noopener">mohw.gov.tw</a></li>
+  <li>Directorate-General of Personnel Administration, the government office calendar for 2026, titled <span lang="zh-Hant">中華民國一百一十五年</span> and posted on 114.10.02 (Chinese): <a href="https://www.dgpa.gov.tw/information?uid=30&amp;pid=12685" rel="noopener">dgpa.gov.tw</a></li>
+  <li>National Dr. Sun Yat-sen Memorial Hall, chronology (English): the Western calendar replaced the lunar calendar on 1 January 1912: <a href="https://www.yatsen.gov.tw/en/cp.aspx?n=6695" rel="noopener">yatsen.gov.tw</a></li>
+</ul>
+
+<nav class="related" aria-label="Related tools">
+<h2>Related tools</h2>
+<ul>
+  <li><a href="../tax-residency-183-days/">183-day tax residency calculator</a> Count your days in Taiwan for one tax year.</li>
+  <li><a href="../aprc-183-days/">APRC 183-day calculator</a> Check five years of residence, year by year.</li>
+  <li><a href="../ping-to-square-meters/">Ping to square meters converter</a> The other unit on Taiwan paperwork: home sizes in ping.</li>
+  <li><a href="../landlord-electricity-rate/">Landlord electricity rate check</a> The lease rule that took effect on 15 July 2024.</li>
+  <li><a href="../electricity-bill/">Electricity bill calculator</a> A Taipower home bill from the kWh used.</li>
+</ul>
+</nav>
+
+</article>
+</div>
+<footer>Taiwan Tools is an independent, free project and is not connected to any government office. Dates are for information only. <a href="../about/">About and corrections</a></footer>
+</main>
+<script src="../js/data.js"></script>
+<script src="../js/common.js"></script>
+<script id="roc-core">
+// Taiwan (ROC, Minguo) calendar maths. This block never touches the page, so it can be tested on its own.
+(function (root) {
+  'use strict';
+  var OFFSET = 1911; // ROC year = Western year - 1911. ROC year 1 is 1912.
+  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+  function pad(n, w) { var s = String(n); while (s.length < w) s = '0' + s; return s; }
+  function isInt(n) { return typeof n === 'number' && isFinite(n) && Math.floor(n) === n; }
+  function toAD(roc) { return isInt(roc) && roc >= 1 ? roc + OFFSET : NaN; }
+  function toROC(ad) { return isInt(ad) ? ad - OFFSET : NaN; } // 0 or less: before the Republic
+  function isLeap(ad) { return (ad % 4 === 0 && ad % 100 !== 0) || ad % 400 === 0; }
+  function daysIn(ad, m) { return m === 2 ? (isLeap(ad) ? 29 : 28) : [31, 0, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]; }
+  function validDate(ad, m, d) {
+    return isInt(ad) && isInt(m) && isInt(d) && ad >= 1 && ad <= 9999 && m >= 1 && m <= 12 && d >= 1 && d <= daysIn(ad, m);
+  }
+  function weekday(ad, m, d) { // 0 = Sunday
+    var t = [0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4], y = m < 3 ? ad - 1 : ad;
+    return (y + Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) + t[m - 1] + d) % 7;
+  }
+  // How Taiwan names a Western year. 2026 -> {roc: 115}. 1911 -> {before: 1}, written 民國前1年.
+  function yearName(ad) {
+    if (ad >= 1912) return { roc: ad - OFFSET, text: 'ROC ' + (ad - OFFSET), zh: '民國' + (ad - OFFSET) + '年' };
+    return { before: 1912 - ad, text: (1912 - ad) + ' before ROC', zh: '民國前' + (1912 - ad) + '年' };
+  }
+  // Every way the page writes one date.
+  function formats(ad, m, d) {
+    var y = yearName(ad), mm = pad(m, 2), dd = pad(d, 2);
+    var o = { iso: pad(ad, 4) + '-' + mm + '-' + dd, weekday: DAYS[weekday(ad, m, d)], plain: d + ' ' + MONTHS[m - 1] + ' ' + ad };
+    o.long = o.weekday + ' ' + o.plain;
+    if (y.roc) {
+      o.slash = y.roc + '/' + mm + '/' + dd; o.dot = y.roc + '.' + mm + '.' + dd;
+      o.digits = pad(y.roc, 3) + mm + dd; o.zh = '民國' + y.roc + '年' + m + '月' + d + '日';
+      o.link = pad(y.roc, 3) + '-' + mm + '-' + dd;
+    } else { o.zh = '民國前' + y.before + '年' + m + '月' + d + '日'; o.link = o.iso; }
+    return o;
+  }
+
+  // Chinese numerals: 一一五 -> 115, 一百十五 -> 115, 一百零三 -> 103, 十二 -> 12, 元 -> 1 (元年, 元月).
+  var ZD = { '〇': 0, '○': 0, '零': 0, '一': 1, '二': 2, '兩': 2, '三': 3, '四': 4, '五': 5, '六': 6, '七': 7, '八': 8, '九': 9 };
+  var ZU = { '十': 10, '百': 100, '千': 1000 };
+  function zhNum(s) {
+    var i, c, out = '', total = 0, cur = 0;
+    if (s === '元') return 1;
+    s = s.replace(/廿/g, '二十').replace(/卅/g, '三十');
+    if (!s) return NaN;
+    if (!/[十百千]/.test(s)) {
+      for (i = 0; i < s.length; i++) { if (!(s.charAt(i) in ZD)) return NaN; out += ZD[s.charAt(i)]; }
+      return parseInt(out, 10);
+    }
+    for (i = 0; i < s.length; i++) {
+      c = s.charAt(i);
+      if (c in ZU) { total += (cur || 1) * ZU[c]; cur = 0; }
+      else if (c in ZD) cur = ZD[c];
+      else return NaN;
+    }
+    return total + cur;
+  }
+
+  function tidy(s) { // full-width digits and marks to plain ones, clock times and weekdays dropped, spaces removed
+    s = String(s === null || s === undefined ? '' : s);
+    s = s.replace(/[０-９]/g, function (c) { return String.fromCharCode(c.charCodeAt(0) - 0xFF10 + 48); });
+    s = s.replace(/[／∕]/g, '/').replace(/[．·・]/g, '.').replace(/[－‐-―−]/g, '-').replace(/[～〜]/g, '~');
+    s = s.replace(/[\sT]+\d{1,2}[:：]\d{2}.*$/, '');
+    s = s.replace(/[(（][^)）]*[)）]/g, '').replace(/(星期|禮拜|週|周)[一二三四五六日天]/g, '');
+    s = s.replace(/\s+/g, '').replace(/[.,。，、]+$/, '');
+    return s;
+  }
+  function bad(msg, hint) { return { ok: false, error: msg, hint: !!hint }; }
+  var HELP = 'Type a date such as 115/12/12, 1151212, 民國115年12月12日 or 2026-12-12.';
+
+  // Read a date the way it is written on Taiwan paperwork (or a Western date) and say what it is.
+  // Returns {ok, kind: 'date' | 'month' | 'period' | 'year' | 'school', src: 'roc' | 'ad', ad, m, d, m2, sem, alt}
+  // or {ok: false, error, hint} (hint = could not read it at all), or {ok: false, empty: true}.
+  function parse(input) {
+    var s = tidy(input), era = null, e0, x, y, a, b, r;
+    if (!s) return { ok: false, empty: true };
+    if ((x = /^(西元前|公元前|紀元前|BCE?|B\.C\.?)/i.exec(s))) return bad('Dates before year 1 are not covered.');
+    if ((x = /^(中華民國紀元前|中華民國前|民國紀元前|民國前|民前)/.exec(s))) era = 'pre';
+    else if ((x = /^(中華民國|民國|民|R\.?O\.?C\.?|MINGUO)/i.exec(s))) era = 'roc';
+    else if ((x = /^(西元|公元|西曆|公曆|A\.?D\.?|C\.?E\.?)/i.exec(s))) era = 'ad';
+    if (x) s = s.slice(x[0].length);
+    s = s.replace(/[〇○零一二三四五六七八九十百千兩廿卅元]+/g, function (run) { var n = zhNum(run); return isNaN(n) ? run : String(n); });
+
+    function year(n) { // -> Western year, or an error object. Four digits (1000 and up) is a Western year.
+      if (era === 'pre') return n >= 1 && n <= 1911 ? 1912 - n : bad('民國前 counts back from 1912, so the number must be between 1 and 1911.');
+      if (era === 'ad') return n >= 1 ? n : bad('There is no year 0.');
+      if (era === 'roc' && n >= 1000) return bad('民國 goes with a year of one to three digits. For a Western year type the four digits alone, or 西元' + n + '年.');
+      if (era === 'roc' || n < 1000) return n >= 1 ? n + OFFSET : bad('There is no ROC year 0. Year 1 is 1912; the year before it is 民國前1年 (1911).');
+      return n;
+    }
+    function make(kind, ys, ms, ds, m2s) {
+      var n = parseInt(ys, 10), Y = year(n), o;
+      if (typeof Y !== 'number') return Y;
+      o = { ok: true, kind: kind, src: era === 'ad' || (era === null && n >= 1000) ? 'ad' : 'roc', ad: Y };
+      if (kind === 'year' || kind === 'school') return o;
+      o.m = parseInt(ms, 10);
+      if (!(o.m >= 1 && o.m <= 12)) return bad('Month ' + o.m + ' does not exist. Months run from 1 to 12.');
+      if (kind === 'month') return o;
+      if (kind === 'period') {
+        o.m2 = parseInt(m2s, 10);
+        if (!(o.m2 > o.m && o.m2 <= 12)) return bad('The second month must be later than the first and no more than 12.');
+        return o;
+      }
+      o.d = parseInt(ds, 10);
+      if (!(o.d >= 1 && o.d <= daysIn(Y, o.m))) {
+        return bad(o.d >= 1 && o.d <= 31 ? MONTHS[o.m - 1] + ' ' + Y + ' has only ' + daysIn(Y, o.m) + ' days.' : 'Day ' + o.d + ' does not exist.');
+      }
+      return o;
+    }
+
+    if ((x = /^(\d{1,3})學年度?(?:第?([12上下])學期)?$/.exec(s))) { // 115學年度第1學期: the school year, which starts on 1 August
+      if (era === 'ad' || era === 'pre') return bad(HELP, true);
+      era = 'roc'; r = make('school', x[1]);
+      if (r.ok) r.sem = x[2] ? (x[2] === '1' || x[2] === '上' ? 1 : 2) : 0;
+      return r;
+    }
+    if ((x = /^(\d{1,4})年(\d{1,2})月(\d{1,2})[日號号]?$/.exec(s))) return make('date', x[1], x[2], x[3]);
+    if ((x = /^(\d{1,4})年(\d{1,2})[-~至及、](\d{1,2})月份?$/.exec(s))) return make('period', x[1], x[2], null, x[3]);
+    if ((x = /^(\d{3,4})[\/.\-](\d{1,2})~(\d{1,2})$/.exec(s))) return make('period', x[1], x[2], null, x[3]);
+    if ((x = /^(\d{1,4})年(\d{1,2})月份?$/.exec(s))) return make('month', x[1], x[2]);
+    if ((x = /^(\d{1,4})年度?$/.exec(s))) return make('year', x[1]);
+    if ((x = /^(\d{1,4})[\/.\-](\d{1,2})[\/.\-](\d{1,2})$/.exec(s))) return make('date', x[1], x[2], x[3]);
+    if ((x = /^(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})$/.exec(s))) { // Western date with the year last
+      if (era === 'roc' || era === 'pre') return bad('Put the year first: 115/12/12.');
+      a = +x[1]; b = +x[2]; y = x[3]; era = 'ad';
+      if (a > 12 && b <= 12) return make('date', y, x[2], x[1]);
+      if (b > 12 && a <= 12) return make('date', y, x[1], x[2]);
+      if (a === b) return make('date', y, x[1], x[2]);
+      if (a > 12 && b > 12) return bad('Neither ' + a + ' nor ' + b + ' can be a month.');
+      return bad('Is that ' + a + ' ' + MONTHS[b - 1] + ' or ' + b + ' ' + MONTHS[a - 1] + '? Type the year first: ' + y + '/' + pad(b, 2) + '/' + pad(a, 2) + ' or ' + y + '/' + pad(a, 2) + '/' + pad(b, 2) + '.');
+    }
+    if ((x = /^(\d{3,4})[\/.\-](\d{1,2})$/.exec(s))) return make('month', x[1], x[2]);
+    if (/^\d{8}$/.test(s)) {
+      if (era === 'roc' || era === 'pre') return bad('Eight digits is a Western date (20261212). A ROC date has seven: 1151212.');
+      era = 'ad'; return make('date', s.slice(0, 4), s.slice(4, 6), s.slice(6));
+    }
+    if (/^\d{7}$/.test(s)) {
+      if (era === 'ad') return bad('A Western date in digits has eight: 20261212.');
+      if (era === null) era = 'roc';
+      return make('date', s.slice(0, 3), s.slice(3, 5), s.slice(5));
+    }
+    if (/^\d{6}$/.test(s)) { // 990105 = ROC 99/01/05. 202612 = December 2026. Some strings can be both.
+      e0 = era; a = null; b = null;
+      if (e0 !== 'ad') { era = e0 || 'roc'; a = make('date', s.slice(0, 2), s.slice(2, 4), s.slice(4)); era = e0; }
+      if (e0 !== 'roc' && e0 !== 'pre' && /^[12]\d{3}(0[1-9]|1[0-2])$/.test(s)) { era = 'ad'; b = make('month', s.slice(0, 4), s.slice(4)); era = e0; }
+      if (a && a.ok) { if (b && b.ok) a.alt = b; return a; }
+      if (b && b.ok) return b;
+      return bad('Six digits are read as a two-digit ROC year, then month and day: 990105. From ROC 100 on, a date has seven digits: 1151212.', true);
+    }
+    if (/^\d{5}$/.test(s)) { // 11512 = December of ROC 115
+      if (era === 'ad') return bad(HELP, true);
+      if (era === null) era = 'roc';
+      return make('month', s.slice(0, 3), s.slice(3));
+    }
+    if (/^\d{1,4}$/.test(s)) {
+      if (s.length === 4 && era === null && (+s < 1800 || +s > 2999)) return bad(HELP, true);
+      return make('year', s);
+    }
+    return bad(HELP, true);
+  }
+
+  // The text of a parsed date for a link: 115-12-12, 2026-12-12, 115-12, 115-11~12, 115.
+  function linkText(p) {
+    var roc = p.src === 'roc' && p.ad >= 1912, y = roc ? pad(p.ad - OFFSET, 3) : pad(p.ad, 4);
+    if (p.kind === 'school') return (p.ad - OFFSET) + '學年度' + (p.sem ? '第' + p.sem + '學期' : '');
+    if (p.kind === 'year') return roc ? String(p.ad - OFFSET) : y;
+    if (p.kind === 'month') return y + '-' + pad(p.m, 2);
+    if (p.kind === 'period') return y + '-' + pad(p.m, 2) + '~' + pad(p.m2, 2);
+    return y + '-' + pad(p.m, 2) + '-' + pad(p.d, 2);
+  }
+
+  root.ROCCAL = { OFFSET: OFFSET, MONTHS: MONTHS, DAYS: DAYS, pad: pad, toAD: toAD, toROC: toROC, isLeap: isLeap, daysIn: daysIn,
+    validDate: validDate, weekday: weekday, yearName: yearName, formats: formats, zhNum: zhNum, tidy: tidy, parse: parse, linkText: linkText };
+})(typeof window !== 'undefined' ? window : this);
+</script>
+<script id="roc-page">
+// The page itself: reads the boxes and the link, prints the receipt, keeps the link up to date.
+(function () {
+  var R = window.ROCCAL, LINK = window.TTLink;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function zh(s) { return '<span lang="zh-Hant">' + esc(s) + '</span>'; }
+  function echo(s) { s = String(s).trim().slice(0, 40); return /[^\x00-\x7F]/.test(s) ? zh(s) : esc(s); } // what was typed, made safe
+  function row(a, b) { return '<tr><td>' + a + '</td><td class="n">' + b + '</td></tr>'; }
+  function clip(v) { return String(v === null || v === undefined ? '' : v).slice(0, 60); }
+
+  // Today's date in Taiwan (UTC+8), whatever time zone the visitor's own clock is in.
+  var now = new Date(Date.now() + 8 * 3600000);
+  var T = { ad: now.getUTCFullYear(), m: now.getUTCMonth() + 1, d: now.getUTCDate() }, TF = R.formats(T.ad, T.m, T.d);
+  // y: the year pair. p: the date as read. dir: which way the date is being converted ('roc' = to Western).
+  // last: the block changed last, which gets the receipt. touchY, touchD: set by the visitor or by the link.
+  var st = { y: null, p: { ok: false, empty: true }, dir: 'roc', last: null, touchY: false, touchD: false };
+
+  function fromRoc() {
+    var v = $('roc').value.trim(), n = Number(v);
+    $('ad').value = '';
+    if (v === '') st.y = null;
+    else if (n >= 1000 && n <= 9999 && Math.floor(n) === n) st.y = { ok: false, hint: n + ' looks like a Western year. Type it in the Western year box.' };
+    else if (n === 0) st.y = { ok: false, error: 'There is no ROC year 0. Year 1 is 1912, and 1911 is one year before it.' };
+    else if (n < 1000 && !isNaN(R.toAD(n))) { st.y = { ok: true, ad: R.toAD(n), src: 'roc' }; $('ad').value = st.y.ad; }
+    else st.y = { ok: false, error: 'A Taiwan year is a whole number from 1 up. Year 1 is 1912.' };
+  }
+  function fromAd() {
+    var v = $('ad').value.trim(), n = Number(v);
+    $('roc').value = '';
+    if (v === '') st.y = null;
+    else if (!(n >= 1 && n <= 9999 && Math.floor(n) === n)) st.y = { ok: false, error: 'Type the Western year as a whole number, such as 1998.' };
+    else if (n < 1000) st.y = { ok: false, hint: 'A Western year has four digits. For a Taiwan year, use the Taiwan year box.' };
+    else { st.y = { ok: true, ad: n, src: 'ad' }; if (n >= 1912) $('roc').value = n - R.OFFSET; }
+  }
+  function fromText() {
+    var p = st.p = R.parse($('date').value);
+    st.dir = p.ok ? p.src : 'roc';
+    $('wdate').value = p.ok && p.kind === 'date' ? R.formats(p.ad, p.m, p.d).iso : '';
+  }
+  function fromPicker() {
+    var v = $('wdate').value, p, f;
+    if (!v) { st.p = { ok: false, empty: true }; $('date').value = ''; return; }
+    p = st.p = R.parse('西元' + v); st.dir = 'ad'; // a date from the picker is always a Western one
+    if (p.ok) { f = R.formats(p.ad, p.m, p.d); $('date').value = f.slash || f.zh; }
+  }
+  function boxText(p) { // a date from a link, as the "written in Taiwan" box shows it
+    var roc = p.src === 'roc' && p.ad >= 1912, y = roc ? p.ad - R.OFFSET : p.ad, f;
+    if (p.kind === 'date') { f = R.formats(p.ad, p.m, p.d); return roc ? f.slash : (p.src === 'roc' ? f.zh : f.iso); }
+    if (p.kind === 'month') return roc ? R.pad(y, 3) + '/' + R.pad(p.m, 2) : y + '-' + R.pad(p.m, 2);
+    if (p.kind === 'period') return y + '年' + R.pad(p.m, 2) + '-' + R.pad(p.m2, 2) + '月';
+    return R.linkText(p);
+  }
+
+  function yearHead(y) {
+    var n, h;
+    if (!y) return '<p class="muted">Type a year in either box.</p>';
+    if (!y.ok) return y.hint ? '<p class="muted">' + esc(y.hint) + '</p>' : '<p class="no">Check the year</p><p>' + esc(y.error) + '</p>';
+    n = R.yearName(y.ad);
+    if (n.before) return '<p>' + y.ad + ' is</p><p class="big">' + zh(n.zh) + '</p><p>' + n.before + (n.before === 1 ? ' year' : ' years') + ' before year 1 of the Republic, which is 1912. The count has no year 0.</p>';
+    if (y.src === 'roc') h = '<p>Taiwan year ' + n.roc + ' (' + zh(n.zh) + ') is</p><p class="big">' + y.ad + '</p><p>' + n.roc + ' + 1911 = ' + y.ad + '. It runs from 1 January to 31 December ' + y.ad + '.</p>';
+    else h = '<p>' + y.ad + ' is Taiwan year</p><p class="big">' + n.roc + '</p><p>' + y.ad + ' − 1911 = ' + n.roc + '. Written ' + zh(n.zh) + '.</p>';
+    if (y.ad <= T.ad && y.ad >= T.ad - 120) {
+      h += '<p class="muted">Born in ' + y.ad + '? Write ' + n.roc + ' as the year on Taiwan forms.' + (n.roc < 100 ? ' In a seven-digit date it is ' + R.pad(n.roc, 3) + '.' : '') + '</p>';
+    }
+    return h;
+  }
+  function dateHead() {
+    var p = st.p, typed = echo($('date').value), n, f, mo, mo2, last, span, y1;
+    if (p.empty) return '<p class="muted">Type a date in either box.</p>';
+    if (!p.ok) return p.hint ? '<p class="muted">' + esc(p.error) + '</p>' : '<p class="no">Check the date</p><p>' + esc(p.error) + '</p>';
+    n = R.yearName(p.ad); mo = p.m ? R.MONTHS[p.m - 1] : '';
+    if (p.kind === 'date') {
+      f = R.formats(p.ad, p.m, p.d);
+      if (st.dir === 'ad') return '<p>' + f.plain + ' is</p><p class="big">' + (f.slash || zh(f.zh)) + '</p><p>A ' + f.weekday + '. In Chinese: ' + zh(f.zh) + '.</p>';
+      return '<p>' + typed + ' is</p><p class="big">' + f.plain + '</p><p>A ' + f.weekday + '. ' + (n.roc ? n.roc + ' + 1911 = ' + p.ad : '1912 − ' + n.before + ' = ' + p.ad) + '.</p>' +
+        (p.alt ? '<p class="muted">Six digits can also be a Western year and month: ' + R.MONTHS[p.alt.m - 1] + ' ' + p.alt.ad + '.</p>' : '');
+    }
+    if (p.kind === 'month') {
+      last = R.daysIn(p.ad, p.m) + ' ' + mo + ' ' + p.ad;
+      if (st.dir === 'ad') return '<p>' + mo + ' ' + p.ad + ' is</p><p class="big">' + zh(n.zh + p.m + '月') + '</p>' + (n.roc ? '<p>Also written ' + n.roc + '/' + R.pad(p.m, 2) + ' or ' + R.pad(n.roc, 3) + R.pad(p.m, 2) + '.</p>' : '');
+      return '<p>' + typed + ' is</p><p class="big">' + mo + ' ' + p.ad + '</p><p>Last day: ' + last + '. A food label that shows only the year and month runs to that day.</p>';
+    }
+    if (p.kind === 'period') {
+      mo2 = R.MONTHS[p.m2 - 1]; span = '1 ' + mo + ' to ' + R.daysIn(p.ad, p.m2) + ' ' + mo2 + ' ' + p.ad;
+      if (st.dir === 'ad') return '<p>' + mo + ' to ' + mo2 + ' ' + p.ad + ' is</p><p class="big">' + zh(n.zh + R.pad(p.m, 2) + '-' + R.pad(p.m2, 2) + '月') + '</p><p>' + span + '.</p>';
+      return '<p>' + typed + ' is</p><p class="big">' + mo.slice(0, 3) + ' to ' + mo2.slice(0, 3) + ' ' + p.ad + '</p><p>' + span + '. The receipt lottery is drawn for two-month periods like this one.</p>';
+    }
+    if (p.kind === 'school') {
+      y1 = p.ad + 1;
+      if (p.sem === 1) return '<p>' + typed + ' is</p><p class="big">Aug ' + p.ad + ' to Jan ' + y1 + '</p><p>First semester of school year ' + n.roc + ': 1 August ' + p.ad + ' to 31 January ' + y1 + '.</p>';
+      if (p.sem === 2) return '<p>' + typed + ' is</p><p class="big">Feb to Jul ' + y1 + '</p><p>Second semester of school year ' + n.roc + ': 1 February to 31 July ' + y1 + '.</p>';
+      return '<p>School year ' + n.roc + ' (' + typed + ') is</p><p class="big">Aug ' + p.ad + ' to Jul ' + y1 + '</p><p>1 August ' + p.ad + ' to 31 July ' + y1 + '. The first semester ends on 31 January and the second starts on 1 February.</p>';
+    }
+    return yearHead({ ok: true, ad: p.ad, src: p.src });
+  }
+  function yearTable(ad) {
+    var n = R.yearName(ad);
+    return '<div class="tw"><table><tr><th>Year</th><th class="n">Written</th></tr>' + row('Western (AD)', ad) +
+      row('Taiwan (ROC)', n.roc || n.before + ' before year 1') + row('In Chinese', zh(n.zh)) + '</table></div>';
+  }
+  function dateTable(p) {
+    var f = R.formats(p.ad, p.m, p.d);
+    return '<div class="tw"><table><tr><th>Date</th><th class="n">Written</th></tr>' + row('Western', f.iso) + row('Weekday', f.weekday) +
+      (f.slash ? row('ROC, slashes', f.slash) + row('ROC, dots', f.dot) + row('ROC, 7 digits', f.digits) : '') + row('In Chinese', zh(f.zh)) + '</table></div>';
+  }
+  function render() {
+    var roc = T.ad - R.OFFSET, p = st.p, head, table = '';
+    if (st.last === 'year') { head = yearHead(st.y); if (st.y && st.y.ok) table = yearTable(st.y.ad); }
+    else if (st.last === 'date') { head = dateHead(); if (p.ok) table = p.kind === 'date' ? dateTable(p) : p.kind === 'year' ? yearTable(p.ad) : ''; }
+    else { // nothing typed yet: today
+      head = '<p>Today in Taiwan</p><p class="big">' + TF.slash + '</p><p>' + TF.long + '. The year is ' + roc + ', written ' + zh('民國' + roc + '年') + '.</p>';
+      table = dateTable(T);
+    }
+    $('out').innerHTML = head;
+    $('detail').innerHTML = table + (st.last ? '<p class="muted">Today in Taiwan: ' + TF.slash + ', ' + TF.long + '.</p>' : '');
+  }
+  function sync() { // only what the visitor (or the link) set goes into the address
+    var o = {}, y = st.y, p = st.p;
+    if (!LINK) return;
+    if (st.touchY && y && y.ok) { if (y.src === 'roc') o.roc = y.ad - R.OFFSET; else o.ad = y.ad; }
+    if (st.touchD && p.ok) o.date = p.kind === 'date' && st.dir === 'ad' ? R.formats(p.ad, p.m, p.d).iso : R.linkText(p);
+    LINK.write(o);
+  }
+  function on(id, read, block) {
+    $(id).addEventListener('input', function () {
+      read(); st.last = block;
+      if (block === 'year') st.touchY = true; else st.touchD = true;
+      render(); sync();
+    });
+  }
+
+  // Start: values from the link if it has any, otherwise this year and today.
+  var P = LINK ? LINK.read() : {}, p0;
+  if (P.roc) { $('roc').value = clip(P.roc); fromRoc(); st.touchY = true; st.last = 'year'; }
+  else if (P.ad) { $('ad').value = clip(P.ad); fromAd(); st.touchY = true; st.last = 'year'; }
+  else { $('roc').value = T.ad - R.OFFSET; fromRoc(); }
+  if (P.date) {
+    p0 = R.parse(clip(P.date));
+    if (p0.ok && p0.kind === 'date' && p0.src === 'ad') { $('wdate').value = R.formats(p0.ad, p0.m, p0.d).iso; fromPicker(); }
+    else { $('date').value = p0.ok ? boxText(p0) : clip(P.date); fromText(); }
+    st.touchD = true; st.last = 'date';
+  } else { $('date').value = TF.slash; fromText(); }
+  on('roc', fromRoc, 'year'); on('ad', fromAd, 'year'); on('date', fromText, 'date'); on('wdate', fromPicker, 'date');
+  render();
+  if ((st.touchY && st.y && st.y.ok) || (st.touchD && st.p.ok)) sync();
+
+  // "Copy link" before anything was typed: the link then carries the date on screen.
+  document.addEventListener('click', function (e) {
+    if (!(e.target && e.target.closest && e.target.closest('[data-copy-link]'))) return;
+    if (!st.touchY && !st.touchD) st.touchD = true;
+    sync();
+  }, true);
+})();
+</script>
+</body>
+</html>
